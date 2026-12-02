@@ -8,6 +8,7 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:18-alpine
@@ -22,40 +23,134 @@ jobs:
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 3s
+          --health-timeout 3s
+          --health-retries 10
     env:
-      ConnectionStrings__Shop: Host=localhost;Port=5432;Database=minishop;Username=minishop;Password=local-test-password
+      ConnectionStrings__Shop: Host=127.0.0.1;Port=5432;Database=minishop;Username=minishop;Password=local-test-password
+      ConnectionStrings__Redis: 127.0.0.1:6379
+      WarningsAsErrors: NU1900;NU1903;NU1904;NU1905
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: SCA with NuGet audit
-        run: dotnet list src/MiniShop.Api/MiniShop.Api.csproj package --vulnerable --include-transitive
-        continue-on-error: true # Informational at baseline; make blocking after dependency review.
-      - run: dotnet test tests/MiniShop.Api.Tests/MiniShop.Api.Tests.csproj
-      - name: SAST with Semgrep
-        uses: semgrep/semgrep-action@v1
-        continue-on-error: true # Baseline stage: turn into a blocking gate after the Red Team findings are remediated.
-      - name: Dependency review
-        uses: actions/dependency-review-action@v4
-        continue-on-error: true # Enable blocking after the initial dependency baseline is reviewed.
-      - name: Build image
-        run: docker build -t unapec-minishop:${{ github.sha }} .
-      - name: Scan image with Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+      - name: Restore and audit direct and transitive NuGet dependencies
+        run: |
+          mkdir -p artifacts/security
+          dotnet restore tests/MiniShop.Api.Tests/MiniShop.Api.Tests.csproj --locked-mode -p:NuGetAuditMode=all
+          dotnet package list --project src/MiniShop.Api/MiniShop.Api.csproj --no-restore \
+            --include-transitive --vulnerable --format json > artifacts/security/nuget-app.json
+          dotnet package list --project tests/MiniShop.Api.Tests/MiniShop.Api.Tests.csproj --no-restore \
+            --include-transitive --vulnerable --format json > artifacts/security/nuget-tests.json
+      - name: Integration and control regressions
+        run: |
+          dotnet test tests/MiniShop.Api.Tests/MiniShop.Api.Tests.csproj --no-restore \
+            --results-directory artifacts/security --logger 'trx;LogFileName=tests.trx'
+      - name: Trivy filesystem and secrets
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
         with:
-          image-ref: unapec-minishop:${{ github.sha }}
-          format: table
+          version: v0.77.0
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret
+          format: json
+          output: artifacts/security/trivy-fs.json
           exit-code: '1'
-          ignore-unfixed: true
-          vuln-type: os,library
           severity: CRITICAL
-      - name: Start app
-        run: docker compose up -d --build
-      - name: DAST baseline with ZAP
-        uses: zaproxy/action-baseline@v0.14.0
+        env:
+          TRIVY_SKIP_DIRS: .git,evidencias,artifacts,**/bin,**/obj
+      - name: Build and verify runtime identity
+        env:
+          MINISHOP_IMAGE: minishop:${{ github.sha }}
+        run: |
+          docker build --pull -t "$MINISHOP_IMAGE" .
+          test "$(docker run --rm --entrypoint id "$MINISHOP_IMAGE" -u)" -gt 0
+      - name: Trivy final image
+        uses: aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8 # v0.36.0
         with:
-          target: http://127.0.0.1:5080
-          fail_action: false # Informational until the Blue Team gate is introduced.
-      - if: always()
-        run: docker compose down -v
+          skip-setup-trivy: true
+          image-ref: minishop:${{ github.sha }}
+          scanners: vuln
+          format: json
+          output: artifacts/security/trivy-image.json
+          exit-code: '1'
+          severity: CRITICAL
+      - name: Start ephemeral HTTPS environment
+        env:
+          MINISHOP_IMAGE: minishop:${{ github.sha }}
+        run: |
+          bash scripts/prepare-local.sh
+          docker compose --env-file .minishop-local/compose.env up -d --no-build
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors \
+            --cacert .minishop-local/shop/tls.crt https://127.0.0.1:5080/api/health
+      - name: ZAP Baseline and Medium/High gate
+        run: bash scripts/scan-zap.sh artifacts/security/zap
+      - name: Verify the ZAP gate on the archived baseline
+        run: |
+          status=0
+          bash scripts/verify-zap-report.sh evidencias/zap-scan/zap-report.json http://127.0.0.1:5081 || status=$?
+          test "$status" -eq 1
+      - name: Save verification metadata
+        if: always()
+        run: |
+          mkdir -p artifacts/security
+          printf 'commit=%s\nref=%s\nrun=%s\nutc=%s\n' "$GITHUB_SHA" "$GITHUB_REF" "$GITHUB_RUN_ID" "$(date -u +%FT%TZ)" > artifacts/security/run.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-${{ github.sha }}
+          path: artifacts/security/
+      - name: Stop ephemeral environment
+        if: always()
+        run: |
+          if test -f .minishop-local/compose.env; then
+            docker compose --env-file .minishop-local/compose.env down -v
+          fi
+
+  sonar:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      SONAR_ORGANIZATION: ${{ vars.SONAR_ORGANIZATION }}
+      SONAR_PROJECT_KEY: ${{ vars.SONAR_PROJECT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: SonarQube Cloud quality gate
+        run: |
+          if [[ -z "$SONAR_TOKEN" || -z "$SONAR_ORGANIZATION" || -z "$SONAR_PROJECT_KEY" ]]; then
+            echo '::error::Configure SONAR_TOKEN, SONAR_ORGANIZATION and SONAR_PROJECT_KEY.'
+            exit 1
+          fi
+          dotnet tool install --tool-path "$RUNNER_TEMP/sonar" dotnet-sonarscanner --version 12.1.0
+          "$RUNNER_TEMP/sonar/dotnet-sonarscanner" begin /k:"$SONAR_PROJECT_KEY" /o:"$SONAR_ORGANIZATION" \
+            /d:sonar.host.url=https://sonarcloud.io /d:sonar.token="$SONAR_TOKEN" /d:sonar.qualitygate.wait=true \
+            /d:sonar.exclusions="evidencias/**,docs/fase1/**,.playwright-cli/**"
+          dotnet restore tests/MiniShop.Api.Tests/MiniShop.Api.Tests.csproj --locked-mode
+          dotnet build tests/MiniShop.Api.Tests/MiniShop.Api.Tests.csproj --no-restore
+          "$RUNNER_TEMP/sonar/dotnet-sonarscanner" end /d:sonar.token="$SONAR_TOKEN"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sonar-${{ github.sha }}
+          path: .sonarqube/out/.sonar/report-task.txt
+          if-no-files-found: ignore
+          include-hidden-files: true

@@ -46,7 +46,7 @@
         <thead><tr><th>ID</th><th>Cliente</th><th>Total</th></tr></thead>
         <tbody>
             @foreach (var order in Model.Orders) {
-                <tr><td><strong>#@order.Id</strong></td><td><i class="fas fa-user"></i> #@order.UserId</td><td class="price" style="font-size:16px">RD$ @((order.TotalCents / 100m).ToString("N2"))</td></tr>
+                <tr><td><strong>#@order.Id</strong></td><td><i class="fas fa-user"></i> #@order.UserId</td><td class="price">RD$ @((order.TotalCents / 100m).ToString("N2"))</td></tr>
             }
         </tbody>
     </table>

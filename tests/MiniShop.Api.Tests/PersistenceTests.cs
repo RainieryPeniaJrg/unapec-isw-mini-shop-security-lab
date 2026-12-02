@@ -7,7 +7,6 @@ using Xunit;
 
 namespace MiniShop.Api.Tests;
 
-[Collection("PhaseOne")]
 [Trait("Category", "Integration")]
 public sealed class PersistenceTests
 {
@@ -24,7 +23,7 @@ public sealed class PersistenceTests
             var before = await ReadDataAsync(factory.ShopConnection);
             await initializer.InitializeAsync();
 
-            Assert.Single(await db.Database.GetAppliedMigrationsAsync());
+            Assert.Equal(2, (await db.Database.GetAppliedMigrationsAsync()).Count());
             Assert.False(db.Database.HasPendingModelChanges());
             Assert.Equal(6, await db.Users.CountAsync());
             Assert.Equal(3, await db.Products.CountAsync());
@@ -55,7 +54,7 @@ public sealed class PersistenceTests
 
             await CreateInitializer(db).InitializeAsync();
 
-            Assert.Single(await db.Database.GetAppliedMigrationsAsync());
+            Assert.Equal(2, (await db.Database.GetAppliedMigrationsAsync()).Count());
             Assert.Equal(before, await ReadDataAsync(factory.ShopConnection));
             db.Products.Add(new Product { Name = "After adoption", SellerId = 5, PriceCents = 100 });
             await db.SaveChangesAsync();

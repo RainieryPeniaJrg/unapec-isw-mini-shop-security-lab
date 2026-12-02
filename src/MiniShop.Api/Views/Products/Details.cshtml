@@ -1,5 +1,4 @@
 @model ProductResponse
-@inject LabOptions Lab
 @{ ViewData["Title"] = Model.Name; var comments = (List<CommentResponse>)ViewBag.Comments; }
 <a href="/Products" class="back-link"><i class="fas fa-arrow-left"></i> Volver al catálogo</a>
 <div class="detail mt-4">
@@ -31,7 +30,7 @@
     @foreach (var comment in comments) {
         <article class="comment">
             <strong><i class="fas fa-user-circle"></i> @comment.Username</strong>
-            <div>@if (Lab.RedTeam) { @Html.Raw(comment.Body) } else { @comment.Body }</div>
+            <div>@comment.Body</div>
         </article>
     }
     @if (User.Identity?.IsAuthenticated == true) {

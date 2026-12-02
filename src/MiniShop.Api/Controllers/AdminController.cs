@@ -4,7 +4,7 @@ using MiniShop.Api.Services;
 
 namespace MiniShop.Api.Controllers;
 
-[Authorize(Roles = "Admin")]
+[Authorize(Policy = "Administration")]
 public sealed class AdminController(IAdminService administration) : Controller
 {
     [HttpGet]

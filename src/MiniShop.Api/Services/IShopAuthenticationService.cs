@@ -4,5 +4,5 @@ namespace MiniShop.Api.Services;
 
 public interface IShopAuthenticationService
 {
-    Task<User?> Login(string username, string password, CancellationToken ct);
+    Task<User> Login(LoginRequest request, CancellationToken ct);
 }

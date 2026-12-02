@@ -1,51 +1,42 @@
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
-using System.Security.Cryptography;
-using System.Text;
-using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.RegularExpressions;
+using MiniShop.Api.Models;
 using Xunit;
 
 namespace MiniShop.Api.Tests;
 
 internal static class LabHttp
 {
-    public static async Task<JsonElement> Json(HttpResponseMessage response)
+    public static Task<HttpResponseMessage> SignIn(
+        HttpClient client, string username, string password, string? totp) =>
+        client.PostAsJsonAsync("/api/auth/login", new LoginRequest(username, password, totp));
+
+    public static async Task<SessionResponse> Bearer(
+        HttpClient client, LabFactory factory, string username = "cliente-a", string password = "LabClienteA2026!")
+    {
+        var totp = await factory.Enroll(username);
+        using var response = await SignIn(client, username, password, totp.ComputeTotp(factory.Clock.GetUtcNow().UtcDateTime));
+        var session = await ReadSession(response);
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", session.Token);
+        return session;
+    }
+
+    public static async Task<SessionResponse> ReadSession(HttpResponseMessage response)
     {
         response.EnsureSuccessStatusCode();
-        return JsonDocument.Parse(await response.Content.ReadAsStringAsync()).RootElement.Clone();
+        return (await response.Content.ReadFromJsonAsync<SessionResponse>())!;
     }
 
-    public static async Task<string> Bearer(HttpClient client, string username = "cliente-a", string password = "LabClienteA2026!")
-    {
-        var login = await Json(await client.PostAsJsonAsync("/api/auth/login", new { username, password }));
-        var token = login.GetProperty("token").GetString()!;
-        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-        return token;
-    }
-
-    public static async Task<HttpResponseMessage> Cookie(HttpClient client, string username, string password)
+    public static async Task<HttpResponseMessage> Cookie(HttpClient client, string username, string password, string totp)
     {
         var page = await client.GetStringAsync("/Account/Login");
         var match = Regex.Match(page, "name=\"__RequestVerificationToken\"[^>]*value=\"([^\"]+)\"");
-        Assert.True(match.Success, "MVC login must issue an antiforgery token.");
+        Assert.True(match.Success);
         return await client.PostAsync("/Account/Login", new FormUrlEncodedContent(new Dictionary<string, string>
         {
-            ["Username"] = username, ["Password"] = password,
+            ["Username"] = username, ["Password"] = password, ["Totp"] = totp,
             ["__RequestVerificationToken"] = System.Net.WebUtility.HtmlDecode(match.Groups[1].Value)
         }));
     }
-
-    public static string ForgeAdmin(string token, string secret = "MiniShopLab2026")
-    {
-        var parts = token.Split('.');
-        var payload = JsonNode.Parse(Decode(parts[1]))!.AsObject();
-        payload["role"] = "Admin";
-        var data = parts[0] + "." + Encode(Encoding.UTF8.GetBytes(payload.ToJsonString()));
-        return data + "." + Encode(HMACSHA256.HashData(Encoding.UTF8.GetBytes(secret), Encoding.ASCII.GetBytes(data)));
-    }
-
-    private static string Encode(byte[] bytes) => Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
-    private static byte[] Decode(string input) => Convert.FromBase64String(input.Replace('-', '+').Replace('_', '/').PadRight((input.Length + 3) / 4 * 4, '='));
 }

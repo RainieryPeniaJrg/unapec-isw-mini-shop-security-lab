@@ -1,33 +1,56 @@
+name: logicstore-parte3
 services:
   database:
     image: postgres:18-alpine
     environment:
       POSTGRES_DB: minishop
       POSTGRES_USER: minishop
-      POSTGRES_PASSWORD: local-only-not-for-deployment
+      POSTGRES_PASSWORD: ${MINISHOP_DB_PASSWORD:?run bash scripts/prepare-local.sh}
     volumes:
       - shop-db:/var/lib/postgresql
-      - ./scripts/init-search.sql:/docker-entrypoint-initdb.d/01-search.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U minishop -d minishop"]
-      interval: 5s
+      test: ["CMD", "pg_isready", "-U", "minishop", "-d", "minishop"]
+      interval: 3s
       timeout: 3s
-      retries: 10
+      retries: 15
     security_opt:
       - no-new-privileges:true
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "/run/logicstore/redis.conf"]
+    volumes:
+      - ${MINISHOP_LOCAL_DIR:?run bash scripts/prepare-local.sh}/redis.conf:/run/logicstore/redis.conf:ro
+    user: "${MINISHOP_UID}:${MINISHOP_GID}"
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
   shop:
+    image: ${MINISHOP_IMAGE:-minishop:parte3}
     build: .
     ports:
-      - "127.0.0.1:5080:8080"
+      - "127.0.0.1:${MINISHOP_PORT:-5080}:8443"
+    user: "${MINISHOP_UID}:${MINISHOP_GID}"
     environment:
-      ASPNETCORE_ENVIRONMENT: Development
-      LAB_MODE: ${LAB_MODE:-disabled}
-      Jwt__LabSecret: ${Jwt__LabSecret:-}
-      ConnectionStrings__Shop: Host=database;Port=5432;Database=minishop;Username=minishop;Password=local-only-not-for-deployment
-      ConnectionStrings__Search: Host=database;Port=5432;Database=minishop;Username=minishop_search;Password=local-search-only
+      ASPNETCORE_URLS: https://+:8443
+      ASPNETCORE_Kestrel__Certificates__Default__Path: /run/logicstore/tls.crt
+      ASPNETCORE_Kestrel__Certificates__Default__KeyPath: /run/logicstore/tls.key
+      Jwt__PrivateKeyPath: /run/logicstore/jwt.pem
+      Security__KeyRingPath: /data/keyring
+      Security__KeyEncryptionCertificatePath: /run/logicstore/tls.crt
+      Security__KeyEncryptionPrivateKeyPath: /run/logicstore/tls.key
+      ConnectionStrings__Shop: Host=database;Port=5432;Database=minishop;Username=minishop;Password=${MINISHOP_DB_PASSWORD}
+      ConnectionStrings__Redis: redis:6379,password=${MINISHOP_REDIS_PASSWORD:?run bash scripts/prepare-local.sh}
+      Demo__Seed: ${MINISHOP_SEED_DEMO:-false}
+    volumes:
+      - ${MINISHOP_LOCAL_DIR}/shop:/run/logicstore:ro
+      - ${MINISHOP_LOCAL_DIR}/state:/data
     depends_on:
       database:
         condition: service_healthy
+      redis:
+        condition: service_started
     read_only: true
     tmpfs:
       - /tmp

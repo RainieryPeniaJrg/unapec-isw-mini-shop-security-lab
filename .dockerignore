@@ -1,6 +1,7 @@
 .git
 .env
 .env.*
+.minishop-local
 **/bin
 **/obj
 **/TestResults
@@ -13,5 +14,9 @@ docs/fase1/evidencias/private
 **/*.mp4
 **/*.pem
 **/*.key
+**/*.pfx
+**/*.p12
+**/*.crt
+**/*.cer
 .venv*
 .codex

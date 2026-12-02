@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MiniShop.Api.Middleware;
 using MiniShop.Api.Models;
 using MiniShop.Api.Services;
 
@@ -13,7 +14,7 @@ public sealed class AccountController(IShopAuthenticationService authentication)
     [HttpGet]
     public IActionResult Login() => View();
 
-    [HttpPost, ValidateAntiForgeryToken]
+    [HttpPost, ValidateAntiForgeryToken, ThrottleAuthentication]
     public async Task<IActionResult> Login(LoginRequest request, CancellationToken ct)
     {
         if (!ModelState.IsValid)
@@ -23,7 +24,7 @@ public sealed class AccountController(IShopAuthenticationService authentication)
 
         try
         {
-            var user = (await authentication.Login(request.Username, request.Password, ct))!;
+            var user = await authentication.Login(request, ct);
             var identity = new ClaimsIdentity(
                 [
                     new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
@@ -57,5 +58,5 @@ public sealed class AccountController(IShopAuthenticationService authentication)
     public IActionResult Profile() => View(new UserResponse(
         User.UserId(),
         User.Identity!.Name!,
-        User.FindFirstValue(ClaimTypes.Role) ?? "Cliente"));
+        User.FindFirstValue(ClaimTypes.Role) ?? User.FindFirstValue("role")!));
 }

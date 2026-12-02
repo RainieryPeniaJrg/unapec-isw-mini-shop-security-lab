@@ -13,7 +13,7 @@ internal sealed class OrderService(
     public async Task<OrderResponse> Checkout(int cartId, ClaimsPrincipal actor, CancellationToken ct)
     {
         var cart = await cartService.Cart(cartId, actor, ct);
-        access.CheckClientOwner(cart.UserId, actor, false);
+        access.CheckClientOwner(cart.UserId, actor);
         if (cart.Items.Count == 0)
         {
             throw new ShopException(400, "El carrito está vacío.");

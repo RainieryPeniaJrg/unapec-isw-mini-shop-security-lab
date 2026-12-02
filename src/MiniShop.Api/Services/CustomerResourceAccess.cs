@@ -2,7 +2,7 @@ using System.Security.Claims;
 
 namespace MiniShop.Api.Services;
 
-internal sealed class CustomerResourceAccess(LabOptions lab) : ICustomerResourceAccess
+internal sealed class CustomerResourceAccess : ICustomerResourceAccess
 {
     public void CheckClient(ClaimsPrincipal actor)
     {
@@ -12,11 +12,10 @@ internal sealed class CustomerResourceAccess(LabOptions lab) : ICustomerResource
         }
     }
 
-    public void CheckClientOwner(int owner, ClaimsPrincipal actor, bool allowLab = true)
+    public void CheckClientOwner(int owner, ClaimsPrincipal actor)
     {
-        // Intentional F1-12: Red Team permits access to another customer's
-        // resource except when the existing caller explicitly disables it.
-        if (!actor.IsInRole("Cliente") || (owner != actor.UserId() && !(lab.RedTeam && allowLab)))
+        CheckClient(actor);
+        if (owner != actor.UserId())
         {
             throw ShopErrors.Denied();
         }

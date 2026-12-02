@@ -5,7 +5,7 @@ using MiniShop.Api.Services;
 
 namespace MiniShop.Api.Controllers;
 
-[ApiController, Authorize, Route("api/cart")]
+[ApiController, Authorize(Policy = "Customer"), Route("api/cart")]
 public sealed class CartApiController(ICartService carts) : ControllerBase
 {
     [HttpGet("me")]

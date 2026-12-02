@@ -5,7 +5,7 @@ using MiniShop.Api.Services;
 
 namespace MiniShop.Api.Controllers;
 
-[ApiController, Authorize, Route("api/orders")]
+[ApiController, Authorize(Policy = "Customer"), Route("api/orders")]
 public sealed class OrdersApiController(IOrderService orders) : ControllerBase
 {
     [HttpGet("me")]

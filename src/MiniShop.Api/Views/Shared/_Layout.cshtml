@@ -1,4 +1,3 @@
-@inject LabOptions Lab
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -42,13 +41,9 @@
             </div>
         </nav>
     </header>
-    <div class="lab-banner @(Lab.RedTeam ? "redteam" : "blueteam")">
-        <i class="fas @(Lab.RedTeam ? "fa-triangle-exclamation" : "fa-flask")"></i>
-        @(Lab.RedTeam ? "RED TEAM · Fallas intencionales activas · Solo datos ficticios y loopback" : "Laboratorio local · Escenarios Red Team desactivados")
-    </div>
     <main class="container page-container">@RenderBody()</main>
     <footer class="container">
-        <div class="footer-left"><i class="fas fa-shield-halved"></i> UNAPEC Mini Shop Security Lab · Proyecto Integrador · Fase 1</div>
+        <div class="footer-left"><i class="fas fa-shield-halved"></i> UNAPEC Mini Shop Security Lab · Proyecto Integrador · Fase final</div>
         <div class="footer-right">UNAPEC · ISW · 2026</div>
     </footer>
 </body>

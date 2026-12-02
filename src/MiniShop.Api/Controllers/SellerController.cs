@@ -5,7 +5,7 @@ using MiniShop.Api.Services;
 
 namespace MiniShop.Api.Controllers;
 
-[Authorize(Roles = "Vendedor,Admin")]
+[Authorize(Policy = "ManageProducts")]
 public sealed class SellerController(ICatalogService catalog) : Controller
 {
     [HttpGet]

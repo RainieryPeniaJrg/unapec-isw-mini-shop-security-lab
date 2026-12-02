@@ -18,21 +18,21 @@ public sealed class ProductsApiController(ICatalogService catalog, ICommentServi
     [HttpGet("{id:int}")]
     public async Task<IActionResult> Get(int id, CancellationToken ct) => Ok(await catalog.Product(id, ct));
 
-    [Authorize, HttpPost]
+    [Authorize(Policy = "ManageProducts"), HttpPost]
     public async Task<IActionResult> Create(ProductRequest request, CancellationToken ct)
     {
         var id = await catalog.SaveProduct(null, request, User, ct);
         return CreatedAtAction(nameof(Get), new { id }, await catalog.Product(id, ct));
     }
 
-    [Authorize, HttpPut("{id:int}")]
+    [Authorize(Policy = "ManageProducts"), HttpPut("{id:int}")]
     public async Task<IActionResult> Update(int id, ProductRequest request, CancellationToken ct)
     {
         await catalog.SaveProduct(id, request, User, ct);
         return Ok(await catalog.Product(id, ct));
     }
 
-    [Authorize, HttpDelete("{id:int}")]
+    [Authorize(Policy = "ManageProducts"), HttpDelete("{id:int}")]
     public async Task<IActionResult> Delete(int id, CancellationToken ct)
     {
         await catalog.DeleteProduct(id, User, ct);

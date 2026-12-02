@@ -1,7 +1,7 @@
 # Secrets and machine-specific configuration
 .env
 .env.*
-!.env.example
+.minishop-local/
 appsettings.*.Local.json
 secrets.json
 *.pem
@@ -22,6 +22,7 @@ TestResults/
 *.coveragexml
 coverage/
 coverage-report/
+.sonarqube/
 
 # IDE/editor files
 .vs/

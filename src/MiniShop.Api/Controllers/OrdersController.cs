@@ -4,7 +4,7 @@ using MiniShop.Api.Services;
 
 namespace MiniShop.Api.Controllers;
 
-[Authorize(Roles = "Cliente")]
+[Authorize(Policy = "Customer")]
 public sealed class OrdersController(IOrderService orders) : Controller
 {
     [HttpGet]

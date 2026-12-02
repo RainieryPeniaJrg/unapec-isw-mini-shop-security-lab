@@ -7,15 +7,13 @@ namespace MiniShop.Api.Services;
 
 internal sealed class CatalogService(
     ShopDbContext db,
-    LabOptions lab,
-    IRedTeamProductSearch redTeamSearch,
     ILogger<CatalogService> logger) : ICatalogService
 {
     public async Task<List<ProductResponse>> Products(string? q, CancellationToken ct)
     {
-        if (q is not null && lab.RedTeam)
+        if (q is { Length: > 120 } || q?.Any(char.IsControl) == true)
         {
-            return await redTeamSearch.Search(q, ct);
+            throw new ShopException(400, "La búsqueda admite hasta 120 caracteres de texto.");
         }
 
         var query = db.Products.AsNoTracking();

@@ -6,6 +6,8 @@ namespace MiniShop.Api.Data;
 public sealed class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
 {
     public DbSet<User> Users => Set<User>();
+    public DbSet<UserSecurity> UserSecurity => Set<UserSecurity>();
+    public DbSet<RefreshToken> RefreshTokens => Set<RefreshToken>();
     public DbSet<Product> Products => Set<Product>();
     public DbSet<CartItem> CartItems => Set<CartItem>();
     public DbSet<ProductComment> Comments => Set<ProductComment>();

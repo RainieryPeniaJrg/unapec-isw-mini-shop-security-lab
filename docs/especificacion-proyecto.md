@@ -1,5 +1,7 @@
 # Especificación de planificación — Mini tienda segura
 
+> Prioridad de referencia: alcance fijado al iniciar Fase 1. La implementación y verificación de la fase final se siguen en [Fase 2](fase2/README.md).
+
 > **Entorno multi-OS del hito:** el código puede desarrollarse en Windows o Linux; el contenedor de referencia es Linux y Docker Compose, el objetivo y las herramientas de pentest se ejecutan dentro de Debian 13 XFCE en la VM del laboratorio. Los comandos de los runbooks se ejecutan desde esa VM y el objetivo es exclusivamente `http://127.0.0.1:5080` dentro del invitado.
 
 > **Prioridad actual:** diseñar y construir lo necesario para la Fase 1 / segundo parcial (40%). Esto incluye la mini-app funcional completa y el laboratorio local con los cinco escenarios de ataque, threat model, CVSS, evidencia y video. Los controles de remediación y entregables Blue Team de Fase 2 se especifican para continuidad, pero no son parte de la implementación inicial.

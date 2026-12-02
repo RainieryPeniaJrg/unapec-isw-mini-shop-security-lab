@@ -1,5 +1,7 @@
 # Code First persistence
 
+> La fase final añade una migración de autenticación para `UserSecurity` y `RefreshTokens` después del esquema inicial descrito aquí. Véase el [informe Blue Team](fase2/README.md).
+
 The laboratory already used EF Core entities as its schema source. The refactor replaces `EnsureCreated` with a versioned initial migration and keeps the same seven tables, columns, keys, indexes, delete behaviors, seed identities, and HTTP contracts. The Phase 1 vulnerabilities remain intentional and unchanged.
 
 ## Responsibilities

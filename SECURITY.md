@@ -1,17 +1,15 @@
 # Seguridad y alcance
 
-## Uso intencionalmente vulnerable
+`parte3` contiene la versión Blue Team del laboratorio académico. El entorno Compose de demostración usa datos ficticios y publica la tienda en loopback por HTTPS. Los [resultados y el alcance de la validación](docs/fase2/README.md) se conservan con la entrega.
 
-Este proyecto es un laboratorio educativo. La versión Red Team incorpora fallas deliberadas para que el equipo practique la consigna. El código público no debe desplegarse como una aplicación real ni exponerse a Internet, LAN, Wi-Fi o redes del campus. No uses datos, cuentas, credenciales, tokens o secretos reales.
+## Configuración de secretos
 
-El entorno autorizado es la mini-app propia ejecutada por Docker Compose dentro de Debian 13 XFCE en la VM de laboratorio. La URL objetivo es `http://127.0.0.1:5080` desde esa VM. Las pruebas quedan dentro de ese alcance.
+La aplicación consume `ConnectionStrings__Shop`, `ConnectionStrings__Redis` y una clave privada RSA vía `Jwt__PrivateKeyPath` o `Jwt__PrivateKeyPem`. En desarrollo también puede leer secretos de usuario si el host se configura con un identificador User Secrets. Un almacén de secretos externo, como Vault mediante Vault Agent, puede proyectar archivos individuales en `/run/minishop/config` con esos mismos nombres. Limita los permisos del montaje a la identidad del proceso. Mantén `Demo__Seed=false` en entornos con datos reales.
 
-## Vulnerabilidades deliberadas
+Configura `Security__KeyRingPath` como un volumen persistente y privado y protege el anillo con un certificado dedicado a través de `Security__KeyEncryptionCertificatePath` y `Security__KeyEncryptionPrivateKeyPath`. Las réplicas comparten el anillo, el certificado, el emisor, la audiencia y el material de firma, además del prefijo de Redis. El Compose reutiliza su certificado local para proteger el anillo. Respalda ambos materiales y conserva los certificados de descifrado mientras haya claves del anillo protegidas con ellos. Si se rota la clave JWT se rechazan los access tokens firmados con la anterior y un refresh aún válido permite obtener uno nuevo. El Compose configura TLS directamente en Kestrel. Si se usa un proxy, configura explícitamente los proxies de confianza antes de aceptar encabezados reenviados.
 
-Los runbooks y la matriz describen los defectos académicos que se implementarán en el perfil local. Su presencia no equivale a una invitación a probar sistemas ajenos ni a reportar como sorpresa las fallas que la propia consigna pide demostrar.
+El bloqueo dura 15 minutos tras cinco fallos de contraseña o segundo factor. Cumplido el plazo, un inicio válido restablece el contador. Los secretos TOTP se almacenan cifrados. La pérdida de un dispositivo exige que el operador verifique la identidad del titular antes de reemplazar el segundo factor y revocar las sesiones que correspondan. El laboratorio provee enrolamiento inicial por CLI. La sustitución de un factor perdido permanece como procedimiento operativo.
 
-## Reportar un problema no intencional
+## Reportar un problema
 
-Si encuentras una exposición accidental de secretos, datos personales, puertos o infraestructura fuera del alcance documentado, no publiques el detalle ni lo pruebes contra sistemas ajenos. Contacta al mantenedor por un canal privado. Si GitHub Private Vulnerability Reporting está habilitado para este repositorio, puede utilizarse ese canal.
-
-Antes de abrir un issue público, elimina tokens/cookies/contraseñas, datos personales y evidencia que permita acceder a servicios reales.
+Contacta al mantenedor por un canal privado. Retira tokens, cookies, credenciales, secretos TOTP y datos personales de la evidencia antes de publicar un reporte.

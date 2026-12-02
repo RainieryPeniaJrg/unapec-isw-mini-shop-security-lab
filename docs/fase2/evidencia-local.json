@@ -1,0 +1,188 @@
+{
+  "branch": "parte3",
+  "application_commit": "e084e6ef2bd0aa3fb390c4bbc6637fc7b0378fa3",
+  "phase_one_commit": "1d64f02557710bd506788af05c374f259875f03c",
+  "summary_generated_utc": "2026-12-02T02:49:37+00:00",
+  "integration": {
+    "total": 15,
+    "passed": 15,
+    "failed": 0,
+    "notExecuted": 0
+  },
+  "https_smoke": [
+    "CLI enrolment",
+    "TOTP login",
+    "authenticated cart",
+    "refresh rotation",
+    "logout revocation"
+  ],
+  "nuget": {
+    "sources": [
+      "https://api.nuget.org/v3/index.json"
+    ],
+    "include_transitive": true,
+    "application_advisories": 0,
+    "test_project_advisories": 0
+  },
+  "trivy": {
+    "version": "0.77.0",
+    "severity_filter": "CRITICAL",
+    "filesystem": {
+      "targets": [
+        "src/MiniShop.Api/packages.lock.json",
+        "tests/MiniShop.Api.Tests/packages.lock.json"
+      ],
+      "critical_vulnerabilities": 0,
+      "critical_secret_findings": 0
+    },
+    "image": {
+      "targets": [
+        "/image.tar (ubuntu 24.04)",
+        "app/MiniShop.Api.deps.json",
+        "usr/share/dotnet/shared/Microsoft.AspNetCore.App/10.0.15/Microsoft.AspNetCore.App.deps.json",
+        "usr/share/dotnet/shared/Microsoft.NETCore.App/10.0.15/Microsoft.NETCore.App.deps.json"
+      ],
+      "critical_vulnerabilities": 0,
+      "critical_secret_findings": 0
+    },
+    "container_image": "minishop:parte3-final",
+    "docker_image_id": "sha256:ddac4226f9b59f86687b27bfa99319ed7e51725523e886c3358a5956a861da6b",
+    "runtime_uid": 1654
+  },
+  "zap_passive_baseline": {
+    "phase_one_archive": {
+      "version": "2.17.0",
+      "generated": "Mon, 26 Oct 2026 02:58:30",
+      "targets": [
+        "http://127.0.0.1:5081"
+      ],
+      "alert_types_by_severity": {
+        "informational": 4,
+        "low": 5,
+        "medium": 2,
+        "high": 0
+      },
+      "alert_types": [
+        {
+          "rule": "10038",
+          "title": "Content Security Policy (CSP) Header Not Set",
+          "severity_code": 2,
+          "instances": 5
+        },
+        {
+          "rule": "10020",
+          "title": "Missing Anti-clickjacking Header",
+          "severity_code": 2,
+          "instances": 5
+        },
+        {
+          "rule": "90004",
+          "title": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+          "severity_code": 1,
+          "instances": 4
+        },
+        {
+          "rule": "90004",
+          "title": "Cross-Origin-Opener-Policy Header Missing or Invalid",
+          "severity_code": 1,
+          "instances": 4
+        },
+        {
+          "rule": "90004",
+          "title": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "severity_code": 1,
+          "instances": 5
+        },
+        {
+          "rule": "10063",
+          "title": "Permissions Policy Header Not Set",
+          "severity_code": 1,
+          "instances": 5
+        },
+        {
+          "rule": "10021",
+          "title": "X-Content-Type-Options Header Missing",
+          "severity_code": 1,
+          "instances": 5
+        },
+        {
+          "rule": "10111",
+          "title": "Authentication Request Identified",
+          "severity_code": 0,
+          "instances": 1
+        },
+        {
+          "rule": "10112",
+          "title": "Session Management Response Identified",
+          "severity_code": 0,
+          "instances": 1
+        },
+        {
+          "rule": "10049",
+          "title": "Storable and Cacheable Content",
+          "severity_code": 0,
+          "instances": 5
+        },
+        {
+          "rule": "10031",
+          "title": "User Controllable HTML Element Attribute (Potential XSS)",
+          "severity_code": 0,
+          "instances": 2
+        }
+      ]
+    },
+    "phase_two": {
+      "version": "2.17.1",
+      "generated": "Wed, 2 Dec 2026 02:48:34",
+      "targets": [
+        "https://127.0.0.1:15084"
+      ],
+      "alert_types_by_severity": {
+        "informational": 2,
+        "low": 0,
+        "medium": 0,
+        "high": 0
+      },
+      "alert_types": [
+        {
+          "rule": "10015",
+          "title": "Re-examine Cache-control Directives",
+          "severity_code": 0,
+          "instances": 4
+        },
+        {
+          "rule": "10112",
+          "title": "Session Management Response Identified",
+          "severity_code": 0,
+          "instances": 1
+        }
+      ]
+    }
+  },
+  "sonarsource_local": {
+    "analyzer": "SonarAnalyzer.CSharp 10.37.0.15768",
+    "phase_one_rule_counts": {
+      "S1118": 1,
+      "S2068": 1,
+      "S2077": 1,
+      "S3358": 4,
+      "S6608": 1,
+      "S6960": 1,
+      "S6964": 5,
+      "S6966": 1,
+      "S8969": 1,
+      "S927": 2
+    },
+    "phase_two_rule_counts": {
+      "S1118": 1,
+      "S2077": 1,
+      "S3358": 3,
+      "S6608": 1,
+      "S6667": 1,
+      "S6960": 1,
+      "S6964": 5,
+      "S927": 2
+    },
+    "sonarqube_cloud_status": "pending"
+  }
+}

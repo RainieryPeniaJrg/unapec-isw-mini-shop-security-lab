@@ -1,5 +1,7 @@
 # Plan maestro — Proyecto Integrador Avanzado ISW
 
+> El documento conserva la planificación de ambos hitos. El avance de la fase final se sigue en [Fase 2](fase2/README.md).
+
 > **Entorno multi-OS del hito:** el código puede desarrollarse en Windows o Linux; el contenedor de referencia es Linux y Docker Compose, el objetivo y las herramientas de pentest se ejecutan dentro de Debian 13 XFCE en la VM del laboratorio. Los comandos de los runbooks se ejecutan desde esa VM y el objetivo es exclusivamente `http://127.0.0.1:5080` dentro del invitado.
 
 **Título:** Ciclo Completo de Red Team + Blue Team en una Aplicación Real

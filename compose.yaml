@@ -40,7 +40,7 @@ services:
       Security__KeyRingPath: /data/keyring
       Security__KeyEncryptionCertificatePath: /run/logicstore/tls.crt
       Security__KeyEncryptionPrivateKeyPath: /run/logicstore/tls.key
-      ConnectionStrings__Shop: Host=database;Port=5432;Database=minishop;Username=minishop;Password=${MINISHOP_DB_PASSWORD}
+      ConnectionStrings__Shop: Host=database;Port=5432;Database=minishop;Username=minishop;Password=${MINISHOP_DB_PASSWORD};GSS Encryption Mode=Disable
       ConnectionStrings__Redis: redis:6379,password=${MINISHOP_REDIS_PASSWORD:?run bash scripts/prepare-local.sh}
       Demo__Seed: ${MINISHOP_SEED_DEMO:-false}
     volumes:

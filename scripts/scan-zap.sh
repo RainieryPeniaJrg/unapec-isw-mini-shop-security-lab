@@ -12,9 +12,46 @@ chmod a+w -- "$report_dir"
 trap 'chmod go-w -- "$report_dir"' EXIT
 
 target=https://127.0.0.1:$port
+cat > "$report_dir/zap-plan.yaml" <<PLAN
+env:
+  contexts:
+    - name: logicstore
+      urls: ["$target"]
+  parameters:
+    failOnError: true
+    failOnWarning: false
+jobs:
+  - type: passiveScan-config
+    parameters:
+      scanOnlyInScope: true
+  - type: spider
+    parameters:
+      context: logicstore
+      url: "$target"
+      maxDuration: 1
+      processForm: false
+      postForm: false
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: /zap/wrk
+      reportFile: zap.json
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: /zap/wrk
+      reportFile: zap.html
+  - type: report
+    parameters:
+      template: traditional-md
+      reportDir: /zap/wrk
+      reportFile: zap.md
+PLAN
+
 docker run --rm --network host --volume "$report_dir:/zap/wrk:rw" \
-    "${ZAP_IMAGE:-ghcr.io/zaproxy/zaproxy:stable}" zap-baseline.py \
-    -t "$target" -m 1 -I -r zap.html -J zap.json -w zap.md \
-    -z "-config spider.processForm=false -config spider.postForm=false"
+    "${ZAP_IMAGE:-ghcr.io/zaproxy/zaproxy:stable}" zap.sh -cmd -autorun /zap/wrk/zap-plan.yaml
 
 bash "$(dirname -- "${BASH_SOURCE[0]}")/verify-zap-report.sh" "$report_dir/zap.json" "$target"

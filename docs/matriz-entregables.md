@@ -1,5 +1,7 @@
 # Matriz de entregables y criterios de aceptación
 
+> Consulta el [estado y la evidencia de Fase 2](fase2/README.md) junto con estos criterios de aceptación.
+
 > **Entorno multi-OS del hito:** el código puede desarrollarse en Windows o Linux; el contenedor de referencia es Linux y Docker Compose, el objetivo y las herramientas de pentest se ejecutan dentro de Debian 13 XFCE en la VM del laboratorio. Los comandos de los runbooks se ejecutan desde esa VM y el objetivo es exclusivamente `http://127.0.0.1:5080` dentro del invitado.
 
 **Enfoque de planificación actual:** completar primero las filas F1-01 a F1-17 para el segundo parcial. F1-01 a F1-06 (mini-app, roles, login, CRUD, carrito, Git/Docker) son prerequisitos funcionales del laboratorio y también forman parte del alcance de esta entrega. Las filas F2 describen el hito final y quedan para después; no deben usarse como criterio para declarar terminado el segundo parcial.

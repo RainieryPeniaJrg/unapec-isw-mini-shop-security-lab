@@ -2,7 +2,18 @@
 
 > **Entorno multi-OS del hito:** el código puede desarrollarse en Windows o Linux; el contenedor de referencia es Linux y Docker Compose, el objetivo y las herramientas de pentest se ejecutan dentro de Debian 13 XFCE en la VM del laboratorio. Los comandos de los runbooks se ejecutan desde esa VM y el objetivo es exclusivamente `http://127.0.0.1:5080` dentro del invitado.
 
-**Estado:** registro del alcance Fase 1 y sus superficies intencionalmente vulnerables. Las filas describen escenarios y evidencia requerida; no equivalen a hallazgos con evidencia manual ya capturada. Los controles de Fase 2 siguen pendientes.
+**Estado:** registro del alcance Fase 1 y sus superficies intencionalmente vulnerables. Las filas describen escenarios y evidencia requerida; no equivalen a hallazgos con evidencia manual ya capturada. Los controles implementados y sus pruebas están vinculados en el [informe Blue Team](../docs/fase2/README.md).
+
+```mermaid
+flowchart LR
+  A[LogicStore]
+  A --> S["Suplantación · S-01 y S-02"]
+  A --> T["Alteración · T-01 y T-02"]
+  A --> R["Repudio · R-01"]
+  A --> I["Divulgación · I-01 a I-03"]
+  A --> D["Denegación de servicio · D-01"]
+  A --> E["Elevación de privilegios · E-01"]
+```
 
 | ID | Categoría | Actor/condición | Activo y superficie | Escenario/impacto a evaluar | Evidencia de Fase 1 | Control esperado para Fase 2 |
 |---|---|---|---|---|---|---|

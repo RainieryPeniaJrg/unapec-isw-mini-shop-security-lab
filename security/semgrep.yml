@@ -1,0 +1,25 @@
+rules:
+  - id: logicstore-sql-command-concatenation
+    languages: [generic]
+    severity: HIGH
+    message: Usa parámetros para los valores enviados a PostgreSQL.
+    metadata:
+      category: security
+      cwe: CWE-89
+      finding: F1-10
+    paths:
+      include:
+        - "*.cs"
+    pattern-regex: 'new\s+(?:Npgsql\.)?NpgsqlCommand\s*\(\s*(?:@?"(?:[^"\\]|\\.)*"|\w+)\s*\+'
+  - id: logicstore-razor-raw-output
+    languages: [generic]
+    severity: HIGH
+    message: Conserva la codificación automática de Razor para el contenido mostrado.
+    metadata:
+      category: security
+      cwe: CWE-79
+      finding: F1-11
+    paths:
+      include:
+        - "*.cshtml"
+    pattern-regex: '@Html[ \t]*\.[ \t]*Raw[ \t]*\('

@@ -1,0 +1,43 @@
+{
+  "recorded_utc": "2026-12-03T23:27:14Z",
+  "historic_commit": "1d64f02557710bd506788af05c374f259875f03c",
+  "semgrep": {
+    "current": {
+      "version": "1.187.0",
+      "files": 84,
+      "findings": [],
+      "exit_code": 0
+    },
+    "historical": {
+      "version": "1.187.0",
+      "files": 73,
+      "findings": [
+        {
+          "rule": "logicstore-sql-command-concatenation",
+          "path": "/src/Services/RedTeamProductSearch.cs",
+          "line": 21,
+          "severity": "HIGH",
+          "finding": "F1-10"
+        },
+        {
+          "rule": "logicstore-razor-raw-output",
+          "path": "/src/Views/Products/Details.cshtml",
+          "line": 34,
+          "severity": "HIGH",
+          "finding": "F1-11"
+        }
+      ],
+      "exit_code": 1
+    }
+  },
+  "vault": {
+    "version": "2.2.1",
+    "projected_values": 3,
+    "https_health": "Healthy",
+    "authentication_probe_http": 401
+  },
+  "zap": {
+    "version": "2.17.1",
+    "medium_and_high": 0
+  }
+}

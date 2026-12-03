@@ -1,16 +1,16 @@
 # Cierre Blue Team · rama `parte3`
 
-La implementación parte de `main` en `1d64f02557710bd506788af05c374f259875f03c`. El alcance y los criterios vienen del [plan maestro](../plan-maestro.md), la [especificación](../especificacion-proyecto.md) y la [matriz de entregables](../matriz-entregables.md). La evidencia de origen está en el [resumen de pentesting](../../evidencias/RESUMEN-PENTESTING.txt) y el [ZAP Baseline histórico](../../evidencias/zap-scan/zap-report.md).
+La implementación parte de `main` en `1d64f02557710bd506788af05c374f259875f03c`. El alcance y los criterios vienen del [plan maestro](../plan-maestro.md), la [especificación](../especificacion-proyecto.md) y la [matriz de entregables](../matriz-entregables.md). La evidencia de origen y las cifras de esta tabla se detallan en la [validación CVSS de Fase 1](../fase1/cvss-verificado.md).
 
 ## Hallazgos y correcciones
 
-| Hallazgo y CVSS histórico | Control en `parte3` | Evidencia de regresión |
+| Hallazgo y CVSS revisado | Control en `parte3` | Evidencia de regresión |
 |---|---|---|
-| F1-10 · SQLi en búsqueda · 7.5 | Búsqueda LINQ/EF Core con valores parametrizados. Máximo de 120 caracteres y rechazo de controles. Se eliminó el camino SQL del laboratorio. | `SearchMatchesLiteralTextAndRejectsExcessiveInput` comprueba búsqueda literal con signos, entradas fuera de rango y catálogo funcional. |
+| F1-10 · SQLi en búsqueda · 5.3 | Búsqueda LINQ/EF Core con valores parametrizados. Máximo de 120 caracteres y rechazo de controles. Se eliminó el camino SQL del laboratorio. | `SearchMatchesLiteralTextAndRejectsExcessiveInput` comprueba búsqueda literal con signos, entradas fuera de rango y catálogo funcional. |
 | F1-11 · XSS almacenado y exposición de sesión · 6.8 | Codificación Razor, CSP restrictiva, cookies `Secure`, `HttpOnly` y `SameSite=Strict`, protección CSRF. Se eliminó el colector. | `CommentsRenderAsTextAndHttpsSessionHasSecurityHeaders` prueba HTML codificado, política de navegador, cookie y escritura sin CSRF. |
-| F1-12 · IDOR/BOLA y acceso administrativo · 7.1 | Policies de rol para MVC y API. Los servicios verifican propietario de carrito, pedido, checkout y producto antes de permitir operaciones. | `OwnersAndRolePoliciesCoverReadsWritesAndCheckout` cubre lecturas y escrituras de recursos ajenos, rol administrativo y operaciones legítimas. |
-| F1-13 · Enumeración y ausencia de límite · 7.3 | Respuesta uniforme, verificación ficticia equivalente en rutas de cuenta desconocida, bcrypt 12, límite IP en Redis, bloqueo por cuenta en PostgreSQL durante 15 minutos tras cinco fallos y TOTP obligatorio de un solo uso. | `LoginIsUniformAndLocksOnTheFifthFailure`, `LoginMigratesLegacyHashOnlyAfterBothFactors` y `RedisSharesAuthenticationLimitAcrossHostsAndEntryPoints`. |
-| F1-14 · JWT con firma débil · 9.6 | RS256 con clave privada externa y verificación con clave pública, emisor y audiencia fijos, vigencia de 15 minutos, refresh opaco con hash, expiración absoluta de siete días y revocación de la familia ante reutilización. | `JwtUsesRs256AndRejectsExpiredOrOtherTrustConfigurations` y `RefreshRotatesAtomicallyAndReplayRevokesTheFamily`. |
+| F1-12 · IDOR/BOLA y acceso administrativo · 8.1 | Policies de rol para MVC y API. Los servicios verifican propietario de carrito, pedido, checkout y producto antes de permitir operaciones. | `OwnersAndRolePoliciesCoverReadsWritesAndCheckout` cubre lecturas y escrituras de recursos ajenos, rol administrativo y operaciones legítimas. |
+| F1-13 · Enumeración y ausencia de límite · 5.3 | Respuesta uniforme, verificación ficticia equivalente en rutas de cuenta desconocida, bcrypt 12, límite IP en Redis, bloqueo por cuenta en PostgreSQL durante 15 minutos tras cinco fallos y TOTP obligatorio de un solo uso. | `LoginIsUniformAndLocksOnTheFifthFailure`, `LoginMigratesLegacyHashOnlyAfterBothFactors` y `RedisSharesAuthenticationLimitAcrossHostsAndEntryPoints`. |
+| F1-14 · JWT con firma débil · 8.1 | RS256 con clave privada externa y verificación con clave pública, emisor y audiencia fijos, vigencia de 15 minutos, refresh opaco con hash, expiración absoluta de siete días y revocación de la familia ante reutilización. | `JwtUsesRs256AndRejectsExpiredOrOtherTrustConfigurations` y `RefreshRotatesAtomicallyAndReplayRevokesTheFamily`. |
 | ZAP · CSP, anti-clickjacking y cabeceras de aislamiento | CSP, `X-Frame-Options`, `X-Content-Type-Options`, COEP, COOP, CORP, HSTS, política de permisos y de referencia, `Cache-Control: no-store`. | Comprobación HTTPS y comparación de ZAP con el informe histórico. |
 
 Los nombres de prueba corresponden a la [suite de seguridad](../../tests/MiniShop.Api.Tests/BlueTeamTests.cs). La migración conserva los registros de las tablas existentes. Las cuentas anteriores se enrolan por CLI y sus hashes se actualizan cuando completan ambos factores.
@@ -23,11 +23,11 @@ Los nombres de prueba corresponden a la [suite de seguridad](../../tests/MiniSho
 | F2-03 a F2-05 | Cabeceras comprobables por HTTPS, cookies seguras, policies y validación de ownership por servicio. |
 | F2-06 a F2-09 | Hash bcrypt 12, contraseña completa preprocesada con SHA-384, migración del hash anterior, Redis compartido, bloqueo durable y enrolamiento TOTP fuera de banda por CLI. El formulario entrega ambos factores en una sola solicitud. |
 | F2-10 a F2-11 | JWT RS256 de 15 minutos. Rotación y revocación de refresh bajo bloqueo de fila por cuenta. |
-| F2-12 | Configuración local generada fuera de Git y del contexto de Docker, anillo de protección cifrado, opción de montaje desde almacén de secretos y `SONAR_TOKEN` mediante GitHub Secrets. [Configuración](../../SECURITY.md) |
+| F2-12 | Configuración local excluida de Git y Docker. CI utiliza Vault KV v2 para proyectar credenciales y la clave RSA. El anillo de protección está cifrado. [Configuración](../../SECURITY.md) |
 | F2-13 | Regresiones defensivas y trazabilidad Antes/Después de los cinco hallazgos documentados. |
-| F2-14, F2-16 a F2-19 | `security.yml` ejecuta pruebas, auditoría NuGet, Trivy en filesystem e imagen, verificación no-root y ZAP pasivo. La ejecución remota debe asociarse al SHA final. |
-| F2-15 y F2-20 | SonarQube Cloud requiere `SONAR_TOKEN`, `SONAR_ORGANIZATION` y `SONAR_PROJECT_KEY` en GitHub. Queda pendiente el reporte y la comprobación de al menos dos hallazgos High identificados por SonarQube. Los reportes de ZAP se publican por separado. |
-| F2-21 | El filtro de ZAP rechaza el informe histórico con alertas Medium. La evidencia de runs rojo y verde en GitHub queda pendiente. |
+| F2-14, F2-16 a F2-19 | `security.yml` ejecuta pruebas, NuGet, Trivy, verificación no-root y ZAP pasivo. El índice de entrega enlaza las ejecuciones en GitHub. |
+| F2-15 y F2-20 | Semgrep valida dos hallazgos High históricos y el código final. Se genera la captura de ZAP en CI. La captura SonarQube Cloud depende de `SONAR_TOKEN`, `SONAR_ORGANIZATION` y `SONAR_PROJECT_KEY`. |
+| F2-21 | El filtro ZAP rechaza el informe archivado con alertas Medium. La rama `evidencia-gate-sast` ejecuta el gate Semgrep sobre el código histórico como demostración controlada. |
 | F2-22 a F2-25 | Esta tabla, el diff respecto de `main`, la carta, las lecciones aprendidas y la matriz ASVS recogen la evidencia. |
 | F2-26 a F2-27 | Guion y referencias locales `fase1-redteam` y `fase2-blueteam`. Quedan la defensa presencial, la verificación del acceso del docente y la publicación de las referencias remotas. |
 
@@ -70,7 +70,7 @@ El equipo de desarrollo mantiene las pruebas de cada corrección. La persona res
 
 ## Guion de defensa
 
-1. Abrir la matriz de hallazgos y la revisión de referencia. Mostrar la evidencia de Fase 1 y las correcciones en `git diff 1d64f02..e084e6e -- src`.
+1. Abrir la matriz de hallazgos y la revisión de referencia. Mostrar la evidencia de Fase 1 y las correcciones en `git diff 1d64f02..c71e740 -- src`.
 2. Iniciar el Compose final en HTTPS. Enrolar una cuenta ficticia, iniciar sesión con TOTP y comprobar que la cuenta accede a su carrito. Abrir las regresiones de propiedad, sesión, comentarios y búsqueda.
 3. Mostrar que el gate rechaza el informe ZAP archivado y que aprueba el informe generado en el entorno final. Revisar NuGet y Trivy junto con el origen de los reportes.
 4. Presentar el resultado de SonarQube Cloud y los runs de CI cuando estén asociados a la rama publicada. Verificar el acceso del docente y los enlaces de entrega. [Repositorio del proyecto](https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab)
@@ -91,7 +91,7 @@ El equipo de desarrollo mantiene las pruebas de cada corrección. La persona res
 | V10.4.9 | Revocación por API. | Parcial. La interfaz web para listar y revocar sesiones API queda pendiente. |
 | V1.2.6 | Integración LDAP. | No aplicable al alcance, que autentica con PostgreSQL y TOTP. |
 
-Revisión focalizada en los controles del proyecto. El resto de ASVS L2 requiere una evaluación adicional. [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/en)
+La matriz completa inventaría los 253 requisitos de niveles 1 y 2. El estado de conformidad general queda abierto. [Matriz ASVS](asvs-l2.csv) · [OWASP ASVS 5.0.0](https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/en)
 
 ## Flujos de la fase final
 

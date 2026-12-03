@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   checks:
+    if: github.ref_name != 'evidencia-gate-sast'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     services:
@@ -88,12 +89,25 @@ jobs:
         env:
           MINISHOP_IMAGE: minishop:${{ github.sha }}
         run: |
-          bash scripts/prepare-local.sh
-          docker compose --env-file .minishop-local/compose.env up -d --no-build
+          set -o pipefail
+          bash scripts/prepare-vault.sh | tee artifacts/security/vault.txt
+          docker compose -f compose.yaml -f compose.vault.yaml --env-file .minishop-local/compose.env up -d --no-build
           curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-all-errors \
             --cacert .minishop-local/shop/tls.crt https://127.0.0.1:5080/api/health
+          status=$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' \
+            --cacert .minishop-local/shop/tls.crt \
+            --json '{"username":"validation-probe","password":"synthetic","totp":"000000"}' \
+            https://127.0.0.1:5080/api/auth/login)
+          test "$status" -eq 401
       - name: ZAP Baseline and Medium/High gate
         run: bash scripts/scan-zap.sh artifacts/security/zap
+      - name: Capture the verified ZAP report
+        run: |
+          google-chrome --headless --no-sandbox --disable-background-networking \
+            --user-data-dir="$RUNNER_TEMP/zap-browser" --window-size=1280,1024 \
+            --screenshot="$PWD/artifacts/security/zap/zap.png" \
+            "file://$PWD/artifacts/security/zap/zap.html"
+          test -s artifacts/security/zap/zap.png
       - name: Verify the ZAP gate on the archived baseline
         run: |
           status=0
@@ -112,12 +126,43 @@ jobs:
       - name: Stop ephemeral environment
         if: always()
         run: |
-          if test -f .minishop-local/compose.env; then
-            docker compose --env-file .minishop-local/compose.env down -v
+          if test -f .minishop-local/vault-token; then
+            docker compose -f compose.yaml -f compose.vault.yaml --env-file .minishop-local/compose.env down -v
           fi
 
+  sast:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Semgrep gate against the archived source
+        if: github.ref_name == 'evidencia-gate-sast'
+        run: bash scripts/scan-semgrep.sh historical artifacts/security/semgrep-historical.json
+      - name: Semgrep gate against the current source
+        if: github.ref_name != 'evidencia-gate-sast'
+        run: bash scripts/scan-semgrep.sh current artifacts/security/semgrep-current.json
+      - name: Verify the two historical findings
+        if: github.ref_name != 'evidencia-gate-sast'
+        run: |
+          status=0
+          bash scripts/scan-semgrep.sh historical artifacts/security/semgrep-historical.json || status=$?
+          test "$status" -eq 1
+          jq -e '[.findings[] | select(.severity == "HIGH" or .severity == "ERROR") | .finding]
+            | unique == ["F1-10", "F1-11"]' artifacts/security/semgrep-historical.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sast-${{ github.sha }}
+          path: artifacts/security/semgrep-*.json
+
   sonar:
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.ref_name != 'evidencia-gate-sast' &&
+      vars.SONAR_ORGANIZATION != '' && vars.SONAR_PROJECT_KEY != '' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:

@@ -1,0 +1,37 @@
+services:
+  vault:
+    image: hashicorp/vault:2.2.1
+    user: "${MINISHOP_UID}:${MINISHOP_GID}"
+    network_mode: none
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - |
+        export VAULT_DEV_ROOT_TOKEN_ID="$$(cat /run/bootstrap/token)"
+        exec vault server -dev -dev-no-store-token >/dev/null 2>&1
+    volumes:
+      - ${MINISHOP_LOCAL_DIR}/vault-token:/run/bootstrap/token:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "vault", "status"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+  shop:
+    environment:
+      ConnectionStrings__Shop: !reset null
+      ConnectionStrings__Redis: !reset null
+      Jwt__PrivateKeyPath: !reset null
+    volumes: !override
+      - ${MINISHOP_LOCAL_DIR}/shop/tls.crt:/run/logicstore/tls.crt:ro
+      - ${MINISHOP_LOCAL_DIR}/shop/tls.key:/run/logicstore/tls.key:ro
+      - ${MINISHOP_LOCAL_DIR}/vault-config:/run/minishop/config:ro
+      - ${MINISHOP_LOCAL_DIR}/state:/data

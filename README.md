@@ -1,6 +1,6 @@
 # LogicStore · Fase final
 
-Mini tienda académica de UNAPEC con ASP.NET Core MVC y API, PostgreSQL y Redis. La rama `parte3` aplica la remediación Blue Team a los hallazgos documentados en la Fase 1. La [matriz de seguimiento](docs/fase2/README.md) enlaza cada hallazgo con su control y su verificación.
+Mini tienda académica de UNAPEC con ASP.NET Core MVC y API, PostgreSQL y Redis. La rama `parte3` aplica la remediación Blue Team a los hallazgos de Fase 1. Consulta el [índice de entrega final](docs/fase2/entrega-final.md) para ver la rúbrica, los artefactos y la evidencia de CI.
 
 ## Inicio local
 
@@ -13,6 +13,19 @@ curl --cacert .minishop-local/shop/tls.crt https://127.0.0.1:5080/api/health
 ```
 
 Abre `https://127.0.0.1:5080` y confía en el certificado local según la configuración de tu navegador. El script genera una clave JWT independiente, un certificado TLS local y credenciales aleatorias para PostgreSQL y Redis. Ejecutarlo de nuevo conserva la configuración existente. El Compose publica la tienda en loopback y mantiene PostgreSQL y Redis en la red interna.
+
+### Ejecutar con Vault
+
+La configuración que usa CI requiere Docker Compose compatible con `!reset` y `!override`, OpenSSL y `jq`.
+
+```bash
+bash scripts/prepare-vault.sh
+docker compose -f compose.yaml -f compose.vault.yaml \
+  --env-file .minishop-local/compose.env up -d --build
+curl --cacert .minishop-local/shop/tls.crt https://127.0.0.1:5080/api/health
+```
+
+El Compose de esta variante obtiene la configuración de PostgreSQL, Redis y firma RSA de los archivos proyectados por Vault. Usa ambos archivos Compose también en los comandos `exec`, `logs` y `down`. [Alcance y configuración de secretos](SECURITY.md)
 
 ### Enrolar una cuenta de demostración
 
@@ -41,8 +54,8 @@ El inicio de sesión y la renovación devuelven `token`, `refreshToken`, `expire
 bash scripts/scan-zap.sh
 ```
 
-La [guía de pruebas](tests/README.md) describe la ejecución contra PostgreSQL y Redis desechables. El [workflow de seguridad](.github/workflows/security.yml) publica pruebas, auditoría NuGet, Trivy y ZAP como artefactos ligados al SHA del run. El [informe Blue Team](docs/fase2/README.md) registra los resultados y los requisitos que dependen de servicios externos.
+La [guía de pruebas](tests/README.md) describe la ejecución contra PostgreSQL y Redis desechables. El [workflow de seguridad](.github/workflows/security.yml) publica evidencias de Semgrep, pruebas, auditoría NuGet, Trivy y ZAP ligadas al SHA del run. El [informe Blue Team](docs/fase2/README.md) registra los resultados y los requisitos que dependen de servicios externos.
 
 ## Historial del laboratorio
 
-La etiqueta local `fase1-redteam` identifica el commit `1d64f02557710bd506788af05c374f259875f03c` de `main`. La etiqueta local `fase2-blueteam` identifica la entrega de `parte3`. Los entornos de las dos fases usan configuraciones y volúmenes separados. [Documentación de Fase 1](docs/fase1/README.md) · [Resumen histórico de evidencia](evidencias/RESUMEN-PENTESTING.txt)
+La etiqueta local `fase1-redteam` identifica el commit `1d64f02557710bd506788af05c374f259875f03c` de `main`. La etiqueta local `fase2-blueteam` conserva la revisión verificada antes de publicar `parte3`. Los entornos de las dos fases usan configuraciones y volúmenes separados. [Documentación de Fase 1](docs/fase1/README.md) · [Validación CVSS](docs/fase1/cvss-verificado.md)

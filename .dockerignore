@@ -2,6 +2,11 @@
 .env
 .env.*
 .minishop-local
+**/compose.env
+**/redis.conf
+**/vault-token
+**/vault-config
+**/*.otp
 **/bin
 **/obj
 **/TestResults

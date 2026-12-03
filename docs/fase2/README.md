@@ -26,7 +26,7 @@ Los nombres de prueba corresponden a la [suite de seguridad](../../tests/MiniSho
 | F2-12 | Configuración local excluida de Git y Docker. CI utiliza Vault KV v2 para proyectar credenciales y la clave RSA. El anillo de protección está cifrado. [Configuración](../../SECURITY.md) |
 | F2-13 | Regresiones defensivas y trazabilidad Antes/Después de los cinco hallazgos documentados. |
 | F2-14, F2-16 a F2-19 | `security.yml` ejecuta pruebas, NuGet, Trivy, verificación no-root y ZAP pasivo. El índice de entrega enlaza las ejecuciones en GitHub. |
-| F2-15 y F2-20 | Semgrep valida dos hallazgos High históricos y el código final. Se genera la captura de ZAP en CI. La captura SonarQube Cloud depende de `SONAR_TOKEN`, `SONAR_ORGANIZATION` y `SONAR_PROJECT_KEY`. |
+| F2-15 y F2-20 | Semgrep valida dos hallazgos High históricos y el código final. CI publica capturas de ZAP y SonarQube Community Build. El gate de SonarQube exige calificación A de seguridad sobre el código analizado. |
 | F2-21 | El filtro ZAP rechaza el informe archivado con alertas Medium. La rama `evidencia-gate-sast` ejecuta el gate Semgrep sobre el código histórico como demostración controlada. |
 | F2-22 a F2-25 | Esta tabla, el diff respecto de `main`, la carta, las lecciones aprendidas y la matriz ASVS recogen la evidencia. |
 | F2-26 a F2-27 | Guion y referencias locales `fase1-redteam` y `fase2-blueteam`. Quedan la defensa presencial, la verificación del acceso del docente y la publicación de las referencias remotas. |
@@ -42,7 +42,7 @@ ZAP Baseline recorre rutas públicas por HTTPS sin escaneo activo. El gate acept
 | NuGet Audit | 0 avisos en dependencias directas o transitivas de los proyectos de aplicación y pruebas. |
 | Trivy 0.77.0 | 0 vulnerabilidades CRITICAL en el árbol y en la imagen final. El escaneo del árbol tampoco detectó secretos CRITICAL. |
 | ZAP 2.17.1 | 14 URL públicas recorridas con envío de formularios deshabilitado. El baseline archivado tenía 2 alertas medias y 5 bajas. El final registró 0 altas, 0 medias, 0 bajas y 2 informativas asociadas a caché y gestión de sesión. |
-| SonarAnalyzer.CSharp 10.37.0.15768 | S2068 dejó de aparecer al retirar la credencial de base de datos por defecto. S2077 sigue señalando el DDL de validación del esquema histórico. Se revisó que el identificador de esquema se genera internamente con un GUID. |
+| SonarQube Community Build | El primer gate señaló S2077 en el DDL de validación del esquema histórico. La revisión liga el nombre como parámetro de transacción y PostgreSQL lo delimita como identificador mediante `format('%I', ...)`. Las pruebas de persistencia cubren la adopción y el rollback. [Documentación PostgreSQL](https://www.postgresql.org/docs/18/plpgsql-statements.html) |
 | actionlint | Workflow aceptado por el validador local. |
 
 Los conteos, versiones, referencia del código y datos de la imagen quedaron en la [evidencia local](evidencia-local.json).
@@ -73,7 +73,7 @@ El equipo de desarrollo mantiene las pruebas de cada corrección. La persona res
 1. Abrir la matriz de hallazgos y la revisión de referencia. Mostrar la evidencia de Fase 1 y las correcciones en `git diff 1d64f02..c71e740 -- src`.
 2. Iniciar el Compose final en HTTPS. Enrolar una cuenta ficticia, iniciar sesión con TOTP y comprobar que la cuenta accede a su carrito. Abrir las regresiones de propiedad, sesión, comentarios y búsqueda.
 3. Mostrar que el gate rechaza el informe ZAP archivado y que aprueba el informe generado en el entorno final. Revisar NuGet y Trivy junto con el origen de los reportes.
-4. Presentar el resultado de SonarQube Cloud y los runs de CI cuando estén asociados a la rama publicada. Verificar el acceso del docente y los enlaces de entrega. [Repositorio del proyecto](https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab)
+4. Presentar el gate de SonarQube Community Build y los runs de CI. Verificar el acceso del docente a los artefactos. [Defensa paso a paso](defensa-paso-a-paso.md)
 
 ## Selección ASVS 5.0.0 hasta nivel 2
 

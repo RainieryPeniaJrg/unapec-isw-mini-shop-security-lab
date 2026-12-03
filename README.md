@@ -56,6 +56,8 @@ bash scripts/scan-zap.sh
 
 La [guía de pruebas](tests/README.md) describe la ejecución contra PostgreSQL y Redis desechables. El [workflow de seguridad](.github/workflows/security.yml) publica evidencias de Semgrep, pruebas, auditoría NuGet, Trivy y ZAP ligadas al SHA del run. El [informe Blue Team](docs/fase2/README.md) registra los resultados y los requisitos que dependen de servicios externos.
 
+Para la presentación, sigue la [defensa paso a paso](docs/fase2/defensa-paso-a-paso.md). Incluye el recorrido por roles, la comprobación TLS, SonarQube Community Build y los pipelines rojo y verde.
+
 ## Historial del laboratorio
 
 La etiqueta local `fase1-redteam` identifica el commit `1d64f02557710bd506788af05c374f259875f03c` de `main`. La etiqueta local `fase2-blueteam` conserva la revisión verificada antes de publicar `parte3`. Los entornos de las dos fases usan configuraciones y volúmenes separados. [Documentación de Fase 1](docs/fase1/README.md) · [Validación CVSS](docs/fase1/cvss-verificado.md)

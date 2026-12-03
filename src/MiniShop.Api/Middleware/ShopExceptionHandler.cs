@@ -6,9 +6,20 @@ public sealed class ShopExceptionHandler : IExceptionHandler
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken ct)
     {
-        if (exception is not ShopException failure) return false;
-        context.Response.StatusCode = failure.Status;
-        await context.Response.WriteAsJsonAsync(new ProblemDetails { Status = failure.Status, Title = failure.Message }, ct);
+        var problem = exception switch
+        {
+            ShopException failure => new ProblemDetails { Status = failure.Status, Title = failure.Message },
+            BadHttpRequestException { StatusCode: StatusCodes.Status413PayloadTooLarge } =>
+                new ProblemDetails { Status = StatusCodes.Status413PayloadTooLarge, Title = "Solicitud demasiado grande." },
+            _ => null
+        };
+        if (problem is null)
+        {
+            return false;
+        }
+
+        context.Response.StatusCode = problem.Status!.Value;
+        await context.Response.WriteAsJsonAsync(problem, ct);
         return true;
     }
 }

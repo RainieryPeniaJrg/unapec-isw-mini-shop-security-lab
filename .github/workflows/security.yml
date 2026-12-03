@@ -99,6 +99,9 @@ jobs:
             --json '{"username":"validation-probe","password":"synthetic","totp":"000000"}' \
             https://127.0.0.1:5080/api/auth/login)
           test "$status" -eq 401
+      - name: Verify HTTPS protocols and request size limit
+        shell: bash
+        run: bash scripts/verify-transport.sh | tee artifacts/security/transport.txt
       - name: ZAP Baseline and Medium/High gate
         run: bash scripts/scan-zap.sh artifacts/security/zap
       - name: Capture the verified ZAP report
@@ -158,7 +161,23 @@ jobs:
           name: sast-${{ github.sha }}
           path: artifacts/security/semgrep-*.json
 
-  sonar:
+  sonarqube:
+    if: github.ref_name != 'evidencia-gate-sast'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: SonarQube Community Build security gate
+        run: bash scripts/scan-sonarqube.sh artifacts/sonarqube
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sonarqube-${{ github.sha }}
+          path: artifacts/sonarqube/
+
+  sonar-cloud:
     if: >-
       github.ref_name != 'evidencia-gate-sast' &&
       vars.SONAR_ORGANIZATION != '' && vars.SONAR_PROJECT_KEY != '' &&

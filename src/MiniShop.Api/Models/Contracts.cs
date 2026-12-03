@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 namespace MiniShop.Api.Models;
 /// <summary>Account credentials and a six-digit second factor.</summary>
 public sealed record LoginRequest(
@@ -8,7 +9,11 @@ public sealed record LoginRequest(
 public sealed record RefreshRequest([Required, RegularExpression(@"[A-Za-z0-9_-]{43}")] string RefreshToken);
 public sealed record SessionResponse(string Token, string RefreshToken, int ExpiresIn, UserResponse User);
 /// <summary>Product fields accepted from a seller.</summary>
-public sealed record ProductRequest([Required, MaxLength(120)] string Name, [MaxLength(2000)] string? Description, [Range(1, 100000000)] int PriceCents);
+public sealed record ProductRequest(
+    [Required, MaxLength(120)] string Name,
+    [MaxLength(2000)] string? Description,
+    [property: JsonRequired]
+    [Range(1, 100000000)] int PriceCents);
 /// <summary>Public product data.</summary>
 public sealed record ProductResponse(int Id, string Name, string Description, int PriceCents, int SellerId);
 /// <summary>A persisted product comment.</summary>
@@ -16,11 +21,15 @@ public sealed record CommentResponse(int Id, int ProductId, int UserId, string U
 /// <summary>Comment content stored as text.</summary>
 public sealed record CommentRequest([Required, MaxLength(4000)] string Body);
 /// <summary>A cart line addition.</summary>
-public sealed record AddItemRequest([Range(1, int.MaxValue)] int ProductId, [Range(1, 99)] int Quantity);
+public sealed record AddItemRequest(
+    [property: JsonRequired]
+    [Range(1, int.MaxValue)] int ProductId,
+    [property: JsonRequired]
+    [Range(1, 99)] int Quantity);
 /// <summary>A laboratory quantity update.</summary>
-public sealed record QuantityRequest([Range(1, 99)] int Quantity);
+public sealed record QuantityRequest([property: JsonRequired][Range(1, 99)] int Quantity);
 /// <summary>Cart to convert into an order.</summary>
-public sealed record CheckoutRequest([Range(1, int.MaxValue)] int CartId);
+public sealed record CheckoutRequest([property: JsonRequired][Range(1, int.MaxValue)] int CartId);
 /// <summary>Cart or frozen order line.</summary>
 public sealed record LineResponse(int Id, int ProductId, string Name, int PriceCents, int Quantity);
 /// <summary>Cart with owner and calculated total.</summary>

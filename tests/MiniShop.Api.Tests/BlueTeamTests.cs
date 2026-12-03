@@ -112,6 +112,7 @@ public sealed class BlueTeamTests
         }
 
         Assert.Equal(HttpStatusCode.BadRequest, (await customer.PutAsJsonAsync("/api/cart/1/items/1", new QuantityRequest(100))).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await customer.PutAsJsonAsync("/api/cart/1/items/1", new { })).StatusCode);
         Assert.Equal(HttpStatusCode.OK, (await customer.PutAsJsonAsync("/api/cart/1/items/1", new QuantityRequest(3))).StatusCode);
         using var checkout = await customer.PostAsJsonAsync("/api/orders", new CheckoutRequest(1));
         Assert.Equal(HttpStatusCode.Created, checkout.StatusCode);

@@ -22,11 +22,21 @@ public sealed class LegacySchemaValidator(ShopDbContext db)
         await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
         try
         {
-            // This identifier is generated locally, never taken from a request.
-            var createReferenceSchemaSql = $"CREATE SCHEMA \"{referenceSchema}\"";
-            await db.Database.ExecuteSqlRawAsync(createReferenceSchemaSql, cancellationToken);
+            // PostgreSQL does not accept a bind parameter in an identifier position.
+            // Bind the name as data first, then let PostgreSQL quote the identifier.
             await db.Database.ExecuteSqlInterpolatedAsync(
-                $"SELECT set_config('search_path', {referenceSchema}, true)", cancellationToken);
+                $"SELECT pg_catalog.set_config('logicstore.reference_schema', {referenceSchema}, true)",
+                cancellationToken);
+            await db.Database.ExecuteSqlRawAsync("""
+                DO $reference_schema$
+                DECLARE
+                    schema_name text := pg_catalog.current_setting('logicstore.reference_schema');
+                BEGIN
+                    EXECUTE pg_catalog.format('CREATE SCHEMA %I', schema_name);
+                    PERFORM pg_catalog.set_config('search_path', pg_catalog.quote_ident(schema_name), true);
+                END;
+                $reference_schema$;
+                """, cancellationToken);
             await db.Database.ExecuteSqlRawAsync(script, cancellationToken);
 
             var expected = await ReadSchemaAsync(referenceSchema, cancellationToken);

@@ -1,0 +1,24 @@
+digraph DFD {
+  graph [rankdir=LR, bgcolor="#f5f8ff", pad=.3, nodesep=.48, ranksep=1.0, fontname="Liberation Sans"];
+  node [shape=box, style="rounded,filled", color="#2a5066", fillcolor="#effaf8", fontcolor="#132039", margin=".18,.16", fontsize=14, fontname="Liberation Sans"];
+  edge [color="#3f647c", fontcolor="#314960", fontsize=11, fontname="Liberation Sans"];
+  subgraph cluster_actor {
+    label="Navegador"; color="#99aeca"; style="rounded,dashed";
+    roles [label="Cliente · Vendedor · Admin"];
+  }
+  subgraph cluster_container {
+    label="Contenedor de aplicación"; color="#99aeca"; style="rounded,dashed";
+    app [label="ASP.NET Core\nMVC / Razor y API REST"];
+    logs [label="Registros del contenedor"];
+    app -> logs [label="Eventos"];
+  }
+  subgraph cluster_data {
+    label="Proceso de almacenamiento"; color="#99aeca"; style="rounded,dashed";
+    db [shape=cylinder, label="PostgreSQL\nDatos sintéticos"];
+  }
+  toolkit [label="Herramientas de evaluación", fillcolor="#f2f5fd"];
+  roles -> app [label="Formularios, IDs, contexto de sesión"];
+  app -> roles [label="HTML / JSON"];
+  toolkit -> app [label="Tráfico de evaluación en loopback"];
+  app -> db [label="EF Core / Npgsql", dir=both];
+}

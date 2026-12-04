@@ -13,6 +13,9 @@ fi
 
 base=(docker compose -f "$repository/compose.yaml" --env-file "$target/compose.env")
 vault=("${base[@]}" -f "$repository/compose.vault.yaml")
+if [[ -n ${VAULT_COMPOSE_OVERLAY:-} ]]; then
+    vault+=(-f "$VAULT_COMPOSE_OVERLAY")
+fi
 "${vault[@]}" up -d --wait --wait-timeout 45 vault
 
 "${base[@]}" config --format json \

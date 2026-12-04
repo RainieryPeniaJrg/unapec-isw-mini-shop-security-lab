@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4. Defensa · cómo mostrar el antes, el después y los dos pipelines</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="../index.html">Volver al panel de defensa</a></nav><h1 id="4-defensa-como-mostrar-el-antes-el-despues-y-los-dos-pipelines">4. Defensa · cómo mostrar el antes, el después y los dos pipelines</h1>
+<h2 id="41-preparar-el-escritorio">4.1 Preparar el escritorio</h2>
+<ol>
+<li>Abre el PowerPoint en modo presentación y ten el PDF como respaldo.</li>
+<li>Arranca el panel y ejecuta los escaneos con el <a href="01-linux.html">procedimiento Linux</a> o el <a href="02-windows.html">procedimiento Windows</a>.</li>
+<li>Abre tres perfiles para Cliente, Vendedor y Admin. Enróllalos previamente y deja los factores fuera de la proyección.</li>
+<li>Abre los runs verde y rojo terminados. Ubica los jobs <code>sast</code>, <code>checks</code> y <code>sonarqube</code>, los artefactos y el reporte ZAP.</li>
+<li>Abre el <a href="../Modelo-de-Amenazas.html">DFD/STRIDE</a>, el <a href="../LogicStore-Informe-Final.pdf">informe</a> y el <a href="../Guion-Presentacion.html">guion por diapositiva</a>.</li>
+<li>Verifica que el docente pueda abrir el repositorio y descargar los artefactos. Conserva el ZIP si la retención de Actions caduca.</li>
+</ol>
+<h2 id="42-contar-el-antes-con-evidencia-rastreable">4.2 Contar el antes con evidencia rastreable</h2>
+<p>Empieza con el DFD y señala qué cruza cada límite de confianza. Abre la <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/compare/1d64f02...cbe7dee">comparación 1d64f02 → cbe7dee</a>. Observa los archivos modificados y llega desde cada hallazgo hasta su corrección. En terminal:</p>
+<pre><code class="language-bash">git rev-parse --short HEAD
+git diff --stat 1d64f02..HEAD -- src tests Dockerfile .github/workflows/security.yml
+git diff --name-status 1d64f02..HEAD -- src tests
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Hallazgo histórico</th>
+<th>Qué consta en los registros</th>
+<th>Qué mostrar del código corregido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1-10 · SQLi ciega · CVSS 5.3</td>
+<td>Exposición de metadatos de la base y nombres de tablas. Semgrep registra el patrón histórico.</td>
+<td>Búsqueda parametrizada con EF Core, validación y regresión de búsqueda literal.</td>
+</tr>
+<tr>
+<td>F1-11 · XSS almacenado · CVSS 6.8</td>
+<td>Exposición de sesión desde contenido persistente. Semgrep registra el patrón histórico.</td>
+<td>Codificación Razor, CSP, CSRF y cookie con <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite=Strict</code>.</td>
+</tr>
+<tr>
+<td>F1-12 · IDOR/BOLA · CVSS 8.1</td>
+<td>Registros de lectura de recursos ajenos, edición de carrito y acceso administrativo. Si se exige edición histórica del pedido, queda pendiente su registro.</td>
+<td>Policies de rol y validación de propietario. Presenta 403 de Cliente y 200 de Admin en la misma ruta.</td>
+</tr>
+<tr>
+<td>F1-13 · Autenticación · CVSS 5.3</td>
+<td>Respuestas distinguibles y ausencia de límite de intentos.</td>
+<td>Respuesta uniforme, bcrypt 12, Redis, bloqueo por cuenta tras cinco fallos y TOTP.</td>
+</tr>
+<tr>
+<td>F1-14 · JWT · CVSS 8.1</td>
+<td>Elevación histórica mediante firma simétrica débil.</td>
+<td>RS256, expiración de 15 minutos, issuer/audience y renovación rotativa.</td>
+</tr>
+</tbody>
+</table>
+<p>Los mockups de Burp sirven como ilustraciones. Para acreditar la parte manual, adjunta el video y las capturas o sesión auténtica del equipo. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/docs/fase1/cvss-verificado.md">Inventario CVSS y evidencia</a></p>
+<h2 id="43-demostrar-la-tienda-corregida">4.3 Demostrar la tienda corregida</h2>
+<ol>
+<li>En Vendedor abre <strong>Gestionar productos</strong>. Crea un producto de ensayo, edita nombre y precio, comprueba el cambio en el catálogo y elimínalo. Usa otro producto para checkout.</li>
+<li>En Cliente abre el catálogo, consulta un producto y agrega una unidad. Abre <strong>Carrito</strong>, cambia cantidad, confirma el pedido y verifica el detalle en <strong>Pedidos</strong>.</li>
+<li>Mantén la sesión de Cliente y abre <code>https://127.0.0.1:5080/api/admin</code>. En <strong>F12 → Red</strong> señala el estado 403.</li>
+<li>Abre el panel Admin en su perfil separado. Consulta la misma ruta API y señala el estado 200.</li>
+<li>Muestra CSP y los atributos de cookie en Red. Abre el TRX para explicar las regresiones, incluidas concurrencia y renovación. Si cambiaste el puerto, toma el origen desde el panel y añade <code>/api/admin</code>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Nombre en el TRX</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SQLi</td>
+<td><code>SearchMatchesLiteralTextAndRejectsExcessiveInput</code></td>
+</tr>
+<tr>
+<td>XSS y cabeceras</td>
+<td><code>CommentsRenderAsTextAndHttpsSessionHasSecurityHeaders</code></td>
+</tr>
+<tr>
+<td>RBAC y propiedad</td>
+<td><code>OwnersAndRolePoliciesCoverReadsWritesAndCheckout</code></td>
+</tr>
+<tr>
+<td>Bloqueo y Redis</td>
+<td><code>LoginIsUniformAndLocksOnTheFifthFailure</code>, <code>RedisSharesAuthenticationLimitAcrossHostsAndEntryPoints</code></td>
+</tr>
+<tr>
+<td>JWT y refresh</td>
+<td><code>JwtUsesRs256AndRejectsExpiredOrOtherTrustConfigurations</code>, <code>RefreshRotatesAtomicallyAndReplayRevokesTheFamily</code></td>
+</tr>
+</tbody>
+</table>
+<p><a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/tests/MiniShop.Api.Tests/BlueTeamTests.cs">Suite Blue Team</a></p>
+<h2 id="44-ejecutar-los-pipelines-desde-github">4.4 Ejecutar los pipelines desde GitHub</h2>
+<ol>
+<li>Inicia sesión en GitHub con permiso de escritura y entra a <strong>Actions → security</strong>. Pulsa <strong>Run workflow</strong> y abre <strong>Branch</strong>.</li>
+<li>Elige <strong>evidencia-gate-sast</strong> y confirma. Abre <strong>sast → Semgrep gate against the archived source</strong>. El rojo esperado es <strong>2 High bloqueantes</strong> con salida 1. El gate usa el código archivado <code>1d64f02</code>.</li>
+<li>Vuelve a <strong>Run workflow</strong> y elige <strong>parte3</strong>. Abre <strong>sast</strong>, <strong>checks</strong> y <strong>sonarqube</strong>. Señala Semgrep en cero, 15 pruebas, NuGet, Trivy, Vault, TLS, ZAP y el gate Sonar. El job opcional de SonarQube Cloud puede quedar omitido.</li>
+<li>En los dos runs verifica fecha, rama, SHA y paso decisivo. Descarga los ZIP en <strong>Artifacts</strong>. Muestra las capturas originales de SonarQube y ZAP.</li>
+<li>Mientras corren los nuevos, presenta el <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271">verde verificado</a> y el <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231711696">rojo verificado</a>. Para la condición de reintroducción, confirma si el docente acepta el gate sobre código archivado.</li>
+</ol>
+<p>Si <strong>Run workflow</strong> no aparece, verifica sesión, permiso de escritura y que elegiste <code>security</code> en el lateral de Actions. Puedes repetir también el contraste defensivo local. <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow">Guía de GitHub</a></p>
+<pre><code class="language-bash">mkdir -p artifacts/defensa
+status=0
+bash scripts/scan-semgrep.sh historical artifacts/defensa/semgrep-historical.json || status=$?
+printf 'Código del gate histórico: %s\n' &quot;$status&quot;
+jq -r '.findings[] | &quot;\(.finding) \(.severity)&quot;' artifacts/defensa/semgrep-historical.json
+bash scripts/scan-semgrep.sh current artifacts/defensa/semgrep-current.json
+jq '.findings | length' artifacts/defensa/semgrep-current.json
+</code></pre>
+<h2 id="45-preguntas-para-el-ensayo">4.5 Preguntas para el ensayo</h2>
+<ul>
+<li><strong>¿Por qué falla el rojo?</strong> Aplica reglas bloqueantes al árbol de Fase 1. Dos coincidencias High determinan el estado rojo. El reporte apunta a F1-10 y F1-11.</li>
+<li><strong>¿Qué sustenta el cambio de autorización?</strong> La policy valida el rol y el servicio valida el propietario. 403/200 prueba la ruta administrativa y la suite abarca lecturas, escrituras y checkout.</li>
+<li><strong>¿Qué significa el verde de ZAP?</strong> El gate verificó cero medias o altas en el contexto pasivo. El reporte enumera también los avisos informativos.</li>
+<li><strong>¿Por qué SAST y DAST?</strong> SAST revisa patrones y propiedades de código. DAST examina respuestas del servicio. Las pruebas aportan evidencia de roles, sesiones y consistencia.</li>
+<li><strong>¿Está acreditado ASVS L2?</strong> Se verificaron 40 requisitos en el alcance, con 12 parciales, 69 no aplicables y 132 pendientes. Enseña una fila de la matriz y su evidencia.</li>
+<li><strong>¿Qué queda para el cierre académico?</strong> La evidencia original de Burp, la aceptación de la modalidad del gate rojo y la defensa en vivo.</li>
+</ul></main></body></html>

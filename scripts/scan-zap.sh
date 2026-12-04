@@ -2,7 +2,9 @@
 set -euo pipefail
 
 port=${MINISHOP_PORT:-5080}
+proxy_port=${ZAP_PROXY_PORT:-8080}
 [[ $port =~ ^[0-9]{1,5}$ ]] && (( 10#$port >= 1 && 10#$port <= 65535 ))
+[[ $proxy_port =~ ^[0-9]{1,5}$ ]] && (( 10#$proxy_port >= 1024 && 10#$proxy_port <= 65535 ))
 report_dir=${1:-artifacts/security/zap}
 mkdir -p -- "$report_dir"
 report_dir=$(cd -- "$report_dir" && pwd)
@@ -52,6 +54,7 @@ jobs:
 PLAN
 
 docker run --rm --network host --volume "$report_dir:/zap/wrk:rw" \
-    "${ZAP_IMAGE:-ghcr.io/zaproxy/zaproxy:stable}" zap.sh -cmd -autorun /zap/wrk/zap-plan.yaml
+    "${ZAP_IMAGE:-ghcr.io/zaproxy/zaproxy:stable}" zap.sh -cmd \
+    -host 127.0.0.1 -port "$proxy_port" -autorun /zap/wrk/zap-plan.yaml
 
 bash "$(dirname -- "${BASH_SOURCE[0]}")/verify-zap-report.sh" "$report_dir/zap.json" "$target"

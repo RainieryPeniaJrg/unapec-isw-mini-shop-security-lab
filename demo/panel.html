@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogicStore · Defensa en vivo</title>
+<style>
+:root{color-scheme:dark;--bg:#080e1d;--panel:#142137;--text:#f2f6ff;--muted:#bbc9df;--edge:#324663;--green:#63ecc6;--red:#ff9ba6;--blue:#adc9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}
+header{padding:3.4rem 0 2.2rem;background:linear-gradient(90deg,#080e1dfa 36%,#080e1d85 80%),url(/entrega/assets/portada.png) center 47%/cover;border-bottom:1px solid var(--edge)}
+.wrap{width:min(1050px,calc(100% - 40px));margin:auto}main{padding:1.6rem 0 3rem}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.3rem,7vw,4.7rem);line-height:1;letter-spacing:-.05em;margin:.25rem 0 .75rem}h2{margin:1.15rem 0 .65rem;font-size:1.5rem}h3{font-size:1.05rem}
+p{color:var(--muted)}.brand{color:var(--green);font:700 .8rem ui-monospace,monospace;letter-spacing:.11em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:.75rem}
+.card{display:flex;flex-direction:column;justify-content:space-between;gap:.65rem;padding:1rem;background:var(--panel);border:1px solid var(--edge);border-radius:12px}
+a{color:var(--blue);text-underline-offset:.2em}a:hover,a:focus-visible{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:.35rem .95rem}.good{color:var(--green)}.bad{color:var(--red)}
+.status{color:var(--muted);font-size:.87rem}.tiny{font-size:.85rem}.ref{font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<p class="brand">UNAPEC · SEGURIDAD DE SOFTWARE ISW</p>
+<h1>LogicStore en vivo</h1>
+<p>Aplicación, herramientas en Docker y resultados de la defensa.</p>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="interfaces">
+<h2 id="interfaces">Interfaces</h2>
+<div class="grid">
+<article class="card"><h3>Tienda LogicStore</h3><p>Catálogo, carrito y paneles por rol.</p><a href="https://127.0.0.1:5080/" data-service="shop">Abrir tienda ›</a></article>
+<article class="card"><h3>SonarQube</h3><p class="status" id="sonar">Verificando el resultado local.</p><a href="http://127.0.0.1:19090/dashboard?id=logicstore" data-service="sonar">Abrir tablero ›</a></article>
+<article class="card"><h3>OWASP ZAP</h3><p class="status" id="zap">Verificando el reporte del baseline pasivo.</p><div class="links"><a href="http://127.0.0.1:8080/zap" data-service="zap">Abrir ZAP ›</a><a href="/reportes/zap/zap.html">Reporte local</a></div></article>
+<article class="card"><h3>Vault</h3><p>Vault KV v2 del laboratorio local.</p><div class="links"><a href="http://127.0.0.1:8200/ui/" data-service="vault">Abrir Vault ›</a><a href="http://127.0.0.1:8200/v1/sys/health" data-service="vaultHealth">Estado</a><a href="/reportes/vault.txt">Verificación</a></div></article>
+</div>
+</section>
+<details>
+<summary>Acceso a las cuentas del laboratorio</summary>
+<p>En la tienda están enroladas <code>cliente-a</code>, <code>vendedor-lab</code> y <code>admin-lab</code>. Sus factores TOTP se guardaron en <code><span data-local-state>.minishop-local/defensa</span>/state/</code>. El certificado HTTPS local está en <code><span data-local-state>.minishop-local/defensa</span>/shop/tls.crt</code>.</p>
+<p>Vault pide el token del laboratorio. Se generó en <code><span data-local-state>.minishop-local/defensa</span>/vault-token</code>.</p>
+</details>
+<section aria-labelledby="resultados">
+<h2 id="resultados">Resultados locales</h2>
+<div class="grid">
+<article class="card"><h3>Semgrep</h3><p class="status" id="semgrep">Verificando los dos reportes.</p><div class="links"><a href="/reportes/semgrep-rojo.json">Histórico · rojo</a><a href="/reportes/semgrep-verde.json">Actual · verde</a></div></article>
+<article class="card"><h3>NuGet y Trivy</h3><p class="status" id="sca">Verificando los resultados de dependencias e imagen.</p><div class="links"><a href="/reportes/nuget-app.json">NuGet app</a><a href="/reportes/nuget-tests.json">NuGet tests</a><a href="/reportes/trivy-fs.json">Trivy archivos</a><a href="/reportes/trivy-image.json">Trivy imagen</a></div></article>
+<article class="card"><h3>xUnit y HTTPS</h3><p class="status" id="tests">Verificando el reporte de pruebas.</p><div class="links"><a href="/reportes/tests.trx">Pruebas TRX</a><a href="/reportes/transporte.txt">TLS y HTTP 413</a></div></article>
+</div>
+</section>
+<section aria-labelledby="ci">
+<h2 id="ci">GitHub Actions y entrega</h2>
+<div class="grid">
+<article class="card"><h3 class="good">Pipeline verde · parte3</h3><a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271">Abrir ejecución oficial ›</a></article>
+<article class="card"><h3 class="bad">Pipeline rojo · evidencia-gate-sast</h3><a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231711696">Abrir ejecución oficial ›</a></article>
+<article class="card"><h3>Presentación y evidencia de CI</h3><div class="links"><a href="/entrega/index.html">Paquete de defensa</a><a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/workflows/security.yml">Ejecutar workflow</a></div></article>
+</div>
+</section>
+</main>
+<script>
+const get = async path => {
+  const r = await fetch('/reportes/' + path, {cache:'no-store'});
+  if (!r.ok) throw Error(r.status);
+  return r;
+};
+const json = async path => (await get(path)).json();
+const display = (id, text) => document.getElementById(id).textContent = text;
+const critical = report => (report.Results || []).reduce((total, result) =>
+  total + (result.Vulnerabilities || []).filter(vulnerability => vulnerability.Severity === 'CRITICAL').length, 0);
+async function refresh() {
+  const requests = [
+    json('sonarqube/quality-gate.json').then(report => display('sonar', 'Gate de seguridad: ' + report.projectStatus.status)),
+    json('zap/zap.json').then(report => {
+      const alerts=report.site.flatMap(site => site.alerts);
+      display('zap', alerts.filter(alert => Number(alert.riskcode) >= 2).length + ' alertas medias o altas en el baseline local.');
+    }),
+    Promise.all([json('semgrep-rojo.json'),json('semgrep-verde.json')]).then(([historical,current]) =>
+      display('semgrep', historical.findings.length + ' hallazgos en el histórico · ' + current.findings.length + ' en el código actual.')),
+    Promise.all([json('nuget-app.json'),json('nuget-tests.json'),json('trivy-fs.json'),json('trivy-image.json')]).then(([, , files, image]) =>
+      display('sca', 'Auditorías NuGet disponibles · Trivy CRITICAL: ' + critical(files) + ' en archivos y ' + critical(image) + ' en la imagen.')),
+    get('tests.trx').then(r => r.text()).then(report => {
+      const trx = new DOMParser().parseFromString(report, 'application/xml');
+      const counts = trx.getElementsByTagNameNS('*', 'Counters')[0];
+      if (counts) display('tests', counts.getAttribute('passed') + ' aprobadas · ' + counts.getAttribute('failed') + ' fallidas.');
+    }),
+  ];
+  await Promise.allSettled(requests);
+}
+async function configureLinks() {
+  const response = await fetch('/config/links.json');
+  if (!response.ok) return;
+  const links = await response.json();
+  for (const anchor of document.querySelectorAll('[data-service]')) {
+    anchor.href = links[anchor.dataset.service];
+  }
+  for (const element of document.querySelectorAll('[data-local-state]')) {
+    element.textContent = links.state;
+  }
+}
+configureLinks().catch(() => {});
+refresh();
+setInterval(refresh, 15000);
+</script>
+</body>
+</html>

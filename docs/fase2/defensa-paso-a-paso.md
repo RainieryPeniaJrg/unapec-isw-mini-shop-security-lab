@@ -2,6 +2,8 @@
 
 Usa la rama `parte3` para la aplicación final y `evidencia-gate-sast` para demostrar el rechazo del código histórico. El mismo workflow `security` ejecuta los dos casos. [Rúbrica, informe y artefactos](entrega-final.md)
 
+[Tutorial de defensa ampliado](../entrega/paquete/tutoriales/04-defensa.md) · [Linux](../entrega/paquete/tutoriales/01-linux.md) · [Windows](../entrega/paquete/tutoriales/02-windows.md)
+
 ## 1. Preparar antes de entrar al aula
 
 1. Abre las pestañas de la [rama final](https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/tree/parte3), el [pipeline verde](https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/workflows/security.yml?query=branch%3Aparte3) y el [pipeline rojo](https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/workflows/security.yml?query=branch%3Aevidencia-gate-sast). Descarga los artefactos de las ejecuciones que vas a presentar.

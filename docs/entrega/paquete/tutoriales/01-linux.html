@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. Linux · preparar y ejecutar todo con Docker</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="../index.html">Volver al panel de defensa</a></nav><h1 id="1-linux-preparar-y-ejecutar-todo-con-docker">1. Linux · preparar y ejecutar todo con Docker</h1>
+<h2 id="11-instalar-o-comprobar-los-requisitos">1.1 Instalar o comprobar los requisitos</h2>
+<p>Necesitas Docker Engine en modo Linux, el plugin Docker Compose, Bash, Git, OpenSSL, curl y jq. Para visualizar el paquete usa Firefox o Chromium y LibreOffice Impress. Los contenedores proporcionan .NET, PostgreSQL, Redis, Vault, SonarQube, ZAP, Semgrep y Trivy. El primer arranque descarga imágenes y NuGet. El primer análisis de Trivy también descarga su base de vulnerabilidades.</p>
+<ol>
+<li>Instala Docker Engine y Docker Compose con la guía oficial de tu distribución. <a href="https://docs.docker.com/engine/install/">Docker Engine</a></li>
+<li>En Debian o Ubuntu instala las utilidades si faltan. En distribuciones diferentes usa su gestor de paquetes.</li>
+</ol>
+<pre><code class="language-bash">sudo apt update
+sudo apt install git curl openssl jq xdg-utils
+</code></pre>
+<ol start="3">
+<li>Comprueba el daemon, Compose y las herramientas.</li>
+</ol>
+<pre><code class="language-bash">docker info --format '{{.OSType}}'
+docker compose version
+git --version
+openssl version
+jq --version
+</code></pre>
+<p>La primera línea debe mostrar <code>linux</code>. Si el socket indica <code>permission denied</code>, revisa la configuración de acceso a Docker y vuelve a iniciar sesión tras un cambio de grupo. El arranque genera archivos para tu usuario local. <a href="https://docs.docker.com/engine/install/linux-postinstall/">Acceso a Docker en Linux</a></p>
+<h2 id="12-obtener-la-revision-de-entrega">1.2 Obtener la revisión de entrega</h2>
+<p>Si ya tienes el repositorio, abre su carpeta y usa las dos últimas líneas. Si empiezas desde otra máquina, usa el bloque completo.</p>
+<pre><code class="language-bash">git clone https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab.git
+cd unapec-isw-mini-shop-security-lab
+git switch parte3
+git pull --ff-only
+git rev-parse --short HEAD
+</code></pre>
+<p>Guarda el SHA mostrado para la defensa. Cuando el repositorio pida acceso usa la cuenta del equipo.</p>
+<h2 id="13-abrir-los-servicios-y-el-panel">1.3 Abrir los servicios y el panel</h2>
+<p>Ejecuta desde la raíz:</p>
+<pre><code class="language-bash">bash scripts/demo.sh up
+bash scripts/demo.sh urls
+xdg-open http://127.0.0.1:8765/
+</code></pre>
+<p>Compose crea PostgreSQL, Redis, Vault, LogicStore, ZAP Webswing y el panel nginx. El arranque compila la imagen de la revisión actual y verifica <code>Healthy</code>, TLS 1.2 y 1.3 y HTTP 413 para un cuerpo de tamaño excesivo. SonarQube inicia con <code>checks</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Servicio</th>
+<th>Dirección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Panel principal</td>
+<td><a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a></td>
+</tr>
+<tr>
+<td>Tienda y autenticación</td>
+<td><a href="https://127.0.0.1:5080/">https://127.0.0.1:5080/</a></td>
+</tr>
+<tr>
+<td>Interfaz ZAP</td>
+<td><a href="http://127.0.0.1:8080/zap/">http://127.0.0.1:8080/zap/</a></td>
+</tr>
+<tr>
+<td>Vault</td>
+<td><a href="http://127.0.0.1:8200/ui/">http://127.0.0.1:8200/ui/</a></td>
+</tr>
+<tr>
+<td>SonarQube</td>
+<td><a href="http://127.0.0.1:19090/dashboard?id=logicstore">http://127.0.0.1:19090/dashboard?id=logicstore</a></td>
+</tr>
+<tr>
+<td>PowerPoint y PDF</td>
+<td><a href="http://127.0.0.1:8765/entrega/">http://127.0.0.1:8765/entrega/</a></td>
+</tr>
+</tbody>
+</table>
+<p>Si el navegador avisa sobre el certificado local, verifica el extremo mediante <code>curl</code> con el certificado público del propio laboratorio. En un navegador que admita la excepción por sitio, aplica la excepción solo a este origen de prueba.</p>
+<pre><code class="language-bash">curl --cacert .minishop-local/defensa/shop/tls.crt https://127.0.0.1:5080/api/health
+openssl x509 -in .minishop-local/defensa/shop/tls.crt -noout -fingerprint -sha256
+</code></pre>
+<h2 id="14-preparar-los-usuarios">1.4 Preparar los usuarios</h2>
+<pre><code class="language-bash">bash scripts/demo.sh enroll
+ls .minishop-local/defensa/state/*.otp
+</code></pre>
+<p>En privado, incorpora el URI de cada archivo a tu aplicación autenticadora. Si tu aplicación permite entrada manual, usa el secreto que figura en el URI con tipo TOTP de seis dígitos y periodo de 30 segundos. Usa las cuentas ficticias <code>cliente-a</code>, <code>vendedor-lab</code> y <code>admin-lab</code> y sus contraseñas del seeder. Mantén sincronizado el reloj del equipo y el autenticador. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/src/MiniShop.Api/Data/LabDataSeeder.cs">Seeder de prueba</a></p>
+<p>Para abrir Vault, usa <strong>Method → Token</strong> y el valor local de <code>.minishop-local/defensa/vault-token</code>. Durante la exposición puedes enseñar el estado, el montaje KV v2 y la proyección de tres valores desde el panel de reportes. Los factores y tokens pertenecen al directorio privado de preparación.</p>
+<h2 id="15-ejecutar-todas-las-comprobaciones">1.5 Ejecutar todas las comprobaciones</h2>
+<p>Abre otra terminal en el repositorio y ejecuta:</p>
+<pre><code class="language-bash">bash scripts/demo.sh checks
+</code></pre>
+<p>El comando ejecuta Semgrep histórico y actual, ZAP pasivo, SonarQube, NuGet, xUnit y Trivy. El panel lee los resultados de <code>artifacts/defensa-local/reportes/</code>. SonarQube sigue ejecutándose tras un análisis exitoso. La evidencia original de CI está disponible en el paquete mientras se generan los nuevos reportes.</p>
+<table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Qué buscar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semgrep</td>
+<td>Histórico con 2 High, código actual con 0 hallazgos</td>
+</tr>
+<tr>
+<td>ZAP Baseline</td>
+<td>0 alertas medias o altas en el contexto final</td>
+</tr>
+<tr>
+<td>SonarQube</td>
+<td>Gate <code>UNAPEC Security</code> aprobado con A</td>
+</tr>
+<tr>
+<td>NuGet</td>
+<td>Auditoría de app y pruebas, dependencias directas y transitivas</td>
+</tr>
+<tr>
+<td>xUnit</td>
+<td>15 aprobadas en la revisión de referencia</td>
+</tr>
+<tr>
+<td>Trivy</td>
+<td>Cero hallazgos con severidad CRITICAL en el alcance configurado</td>
+</tr>
+</tbody>
+</table>
+<h2 id="16-parar-o-resolver-un-bloqueo-frecuente">1.6 Parar o resolver un bloqueo frecuente</h2>
+<pre><code class="language-bash">docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+docker logs --tail 50 logicstore-demo-shop-1
+bash scripts/demo.sh down
+</code></pre>
+<p><code>down</code> detiene los contenedores de esta demo y conserva el volumen de PostgreSQL, los factores y los reportes. Ejecuta <code>up</code> para continuar. Para una instancia adicional con puertos libres usa Bash y conserva estas variables en las terminales que uses para <code>up</code>, <code>checks</code>, <code>enroll</code> y <code>down</code>.</p>
+<pre><code class="language-bash">export COMPOSE_PROJECT_NAME=logicstore-ensayo
+export DEMO_STATE_DIR=.minishop-local/ensayo
+export DEMO_REPORT_DIR=artifacts/ensayo/reportes
+export MINISHOP_PORT=25080 ZAP_UI_PORT=28080 VAULT_UI_PORT=28200
+export DEMO_PANEL_PORT=28765 SONAR_PORT=29090 ZAP_PROXY_PORT=28090
+bash scripts/demo.sh up
+</code></pre>
+<p>En el equipo que ya tiene abierto el panel de la defensa anterior, usa esos puertos alternativos para ensayar en paralelo. Si aparece <code>Address already in use</code>, consulta <code>docker ps</code> y verifica el puerto. Si SonarQube tarda en arrancar, sigue <code>docker logs</code> del contenedor cuyo nombre termina en <code>-sonar</code>. Si falla una descarga, comprueba que Docker pueda acceder al registro informado y vuelve a lanzar el paso.</p>
+<p>Sigue con el <a href="03-herramientas.html">manual de herramientas</a> y el <a href="04-defensa.html">guion de defensa</a>.</p></main></body></html>

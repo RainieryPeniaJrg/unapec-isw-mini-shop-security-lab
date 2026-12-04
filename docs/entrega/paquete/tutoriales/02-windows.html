@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. Windows · ejecutar el laboratorio con Docker Desktop y WSL 2</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="../index.html">Volver al panel de defensa</a></nav><h1 id="2-windows-ejecutar-el-laboratorio-con-docker-desktop-y-wsl-2">2. Windows · ejecutar el laboratorio con Docker Desktop y WSL 2</h1>
+<p>El navegador, PowerPoint y Docker Desktop se abren en Windows. Los scripts de Bash se ejecutan en Ubuntu WSL 2. Esto permite usar los mismos comandos de verificación que en Linux.</p>
+<h2 id="21-activar-ubuntu-wsl-2">2.1 Activar Ubuntu WSL 2</h2>
+<p>Abre PowerShell con permisos de administrador para instalar WSL si hace falta:</p>
+<pre><code class="language-powershell">wsl --install -d Ubuntu
+</code></pre>
+<p>Reinicia si Windows lo solicita. Abre Ubuntu en el menú Inicio y crea el usuario Linux. Comprueba la versión desde PowerShell:</p>
+<pre><code class="language-powershell">wsl --update
+wsl --list --verbose
+</code></pre>
+<p>Ubuntu debe figurar con versión <code>2</code>. Si ya tenías la distribución con versión 1, usa <code>wsl --set-version Ubuntu 2</code>. <a href="https://learn.microsoft.com/windows/wsl/install">Instalación oficial de WSL</a></p>
+<h2 id="22-habilitar-docker-desktop-en-ubuntu">2.2 Habilitar Docker Desktop en Ubuntu</h2>
+<ol>
+<li>Instala y abre <strong>Docker Desktop para Windows</strong>.</li>
+<li>En <strong>Settings → General</strong> activa <strong>Use the WSL 2 based engine</strong>.</li>
+<li>En <strong>Settings → Resources → WSL Integration</strong> activa Ubuntu y aplica los cambios. Usa el modo <strong>Linux containers</strong>.</li>
+<li>En <strong>Settings → Resources → Network</strong> activa <strong>Enable host networking</strong>. Docker documenta este soporte desde Docker Desktop 4.34. Si la opción lo pide, inicia sesión en Docker Desktop. Si está activo Enhanced Container Isolation, utiliza un entorno donde Docker permita host networking. SonarScanner, ZAP pasivo y xUnit lo usan para llegar a los puertos de loopback de la demo. <a href="https://docs.docker.com/desktop/features/wsl/">Backend WSL 2 de Docker</a> · <a href="https://docs.docker.com/engine/network/drivers/host/">Host networking</a></li>
+</ol>
+<p>En la terminal <strong>Ubuntu</strong>, instala las utilidades y verifica que Docker esté disponible:</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install git curl openssl jq
+docker info --format '{{.OSType}}'
+docker compose version
+</code></pre>
+<h2 id="23-clonar-arrancar-y-abrir-el-panel">2.3 Clonar, arrancar y abrir el panel</h2>
+<p>Desde Ubuntu, usa una ruta dentro del sistema de archivos Linux como <code>~/proyectos</code>. Así se conservan también los permisos de las llaves y factores del laboratorio.</p>
+<pre><code class="language-bash">mkdir -p ~/proyectos
+cd ~/proyectos
+git clone https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab.git
+cd unapec-isw-mini-shop-security-lab
+git switch parte3
+git pull --ff-only
+bash scripts/demo.sh up
+bash scripts/demo.sh enroll
+bash scripts/demo.sh urls
+</code></pre>
+<p>Abre <strong>Edge o Firefox en Windows</strong> y visita <a href="http://127.0.0.1:8765/">http://127.0.0.1:8765/</a>. La tienda, SonarQube, ZAP y Vault tienen sus propios enlaces dentro del panel. WSL normalmente reenvía las conexiones a localhost desde Windows. <a href="https://learn.microsoft.com/en-us/windows/dev-environment/wsl-interop">Localhost y rutas en WSL</a></p>
+<p>Para abrir la carpeta del PowerPoint y el ZIP en el Explorador:</p>
+<pre><code class="language-bash">explorer.exe &quot;$(wslpath -w &quot;$PWD/docs/entrega&quot;)&quot;
+</code></pre>
+<p>Desde Ubuntu puedes abrir la carpeta privada para preparar TOTP con <code>explorer.exe "$(wslpath -w "$PWD/.minishop-local/defensa/state")"</code>. Usa los archivos <code>.otp</code> con tu autenticador antes de la exposición. La tienda usa el certificado HTTPS local. Verifica su origen por <code>curl</code> desde WSL con <code>.minishop-local/defensa/shop/tls.crt</code>. <a href="01-linux.html#14-preparar-los-usuarios">Acceso a cuentas y certificado</a></p>
+<h2 id="24-lanzar-controles-y-verificar-comunicacion">2.4 Lanzar controles y verificar comunicación</h2>
+<p>Desde Ubuntu, dentro del repositorio:</p>
+<pre><code class="language-bash">bash scripts/demo.sh checks
+</code></pre>
+<p>Abre el panel en Windows y deja que aparezcan los resultados. El primer escaneo puede tardar por la descarga de imágenes y las bases de análisis. Para distinguir conexión y análisis, compara las respuestas desde Windows y WSL:</p>
+<pre><code class="language-powershell">Test-NetConnection 127.0.0.1 -Port 8765
+curl.exe -I http://127.0.0.1:8765/
+</code></pre>
+<pre><code class="language-bash">curl -fsS http://127.0.0.1:8765/ -o /dev/null
+curl --cacert .minishop-local/defensa/shop/tls.crt https://127.0.0.1:5080/api/health
+docker ps --format 'table {{.Names}}\t{{.Status}}\t{{.Ports}}'
+</code></pre>
+<p>Si el navegador abre el panel y el scanner falla al llegar a <code>127.0.0.1</code>, verifica nuevamente <strong>Enable host networking</strong> y el modo Linux de Docker. Si PowerShell falla pero Ubuntu responde, revisa el reenvío localhost de WSL, el VPN y los puertos asignados. Si una política de la institución impide WSL 2 o host networking, puedes proyectar la evidencia publicada y ejecutar los pipelines desde GitHub Actions en Windows. <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow">Ejecución manual de GitHub Actions</a></p>
+<h2 id="25-abrir-los-archivos-y-detener-el-laboratorio">2.5 Abrir los archivos y detener el laboratorio</h2>
+<ol>
+<li>Descarga <code>UNAPEC-LogicStore-Entrega-Final.zip</code> y elige <strong>Extraer todo</strong>.</li>
+<li>Abre <code>LogicStore-Defensa-UNAPEC.pptx</code> en PowerPoint. Selecciona <strong>Presentación con diapositivas → Desde el principio</strong>. Usa el PDF cuando quieras proyectar una versión estática.</li>
+<li>Abre el <a href="04-defensa.html">guion de defensa</a> y practica el cambio entre PowerPoint, la tienda y los dos runs de GitHub.</li>
+<li>Al acabar, desde Ubuntu ejecuta <code>bash scripts/demo.sh down</code>. Docker Desktop mostrará que la aplicación de Compose y SonarQube se detuvieron.</li>
+</ol>
+<p>La ruta Windows se documentó con WSL 2 y Docker Desktop. La ejecución local de referencia y la validación del runner se hacen en Linux.</p></main></body></html>

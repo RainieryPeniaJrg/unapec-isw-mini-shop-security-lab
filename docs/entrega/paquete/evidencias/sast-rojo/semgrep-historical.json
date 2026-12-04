@@ -1,0 +1,20 @@
+{
+  "version": "1.187.0",
+  "files": 73,
+  "findings": [
+    {
+      "rule": "logicstore-sql-command-concatenation",
+      "path": "/src/Services/RedTeamProductSearch.cs",
+      "line": 21,
+      "severity": "HIGH",
+      "finding": "F1-10"
+    },
+    {
+      "rule": "logicstore-razor-raw-output",
+      "path": "/src/Views/Products/Details.cshtml",
+      "line": 34,
+      "severity": "HIGH",
+      "finding": "F1-11"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>LogicStore · Panel de defensa UNAPEC</title>
+  <style>
+    :root{color-scheme:dark;--bg:#080e1d;--panel:#121e32;--stroke:#293a56;--text:#f5f8ff;--muted:#b0bfd6;--green:#63ecc6;--red:#ff9aa5;--blue:#b5ceff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+    a{color:var(--blue);text-underline-offset:3px}
+    a:hover{color:#fff}
+    a:focus-visible{outline:3px solid #7eaaff;outline-offset:4px}
+    header{background:linear-gradient(90deg,#080e1d 24%,#080e1de8 40%,#080e1d40 84%),url(assets/portada.png) center 47%/cover;border-bottom:1px solid var(--stroke)}
+    nav,.headline,main,footer{width:min(1110px,calc(100% - 48px));margin:auto}
+    nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+    nav a,.eyebrow{font:700 .75rem ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase}
+    nav a:first-child{text-decoration:none;color:var(--green)}
+    .headline{padding:50px 0 61px}
+    .eyebrow{color:var(--green)}
+    h1,h2,h3,p{margin:0}
+    h1{max-width:11ch;margin:8px 0 12px;font-size:clamp(2.7rem,8vw,5.35rem);line-height:.98;letter-spacing:-.065em}
+    .sub{color:var(--muted);max-width:42ch;margin-bottom:22px}
+    .button{display:inline-block;background:var(--green);color:#052e29;border:1px solid transparent;padding:11px 15px;border-radius:9px;text-decoration:none;font-weight:750}
+    .button:hover{background:#a2ffea;color:#052e29}
+    .button.alt{color:var(--text);background:var(--panel);border-color:var(--stroke)}
+    .button.alt:hover{border-color:var(--blue)}
+    .actions{display:flex;flex-wrap:wrap;gap:10px}
+    main{padding:37px 0 0}
+    section{margin-bottom:39px}
+    .section-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 20px;margin-bottom:15px}
+    h2{font-size:clamp(1.4rem,4vw,2rem);letter-spacing:-.04em}
+    h3{font-size:1.14rem;margin:4px 0 8px}
+    .details{color:var(--muted);font-size:.88rem}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+    .card{background:var(--panel);border:1px solid var(--stroke);border-radius:16px;padding:19px;box-shadow:0 12px 26px #0004}
+    .card.green{border-color:#286853}
+    .card.red{border-color:#773f4d}
+    .status{font:700 .78rem ui-monospace,monospace;color:var(--green);letter-spacing:.09em}
+    .red .status{color:var(--red)}
+    .card p{margin-bottom:12px;color:var(--muted)}
+    .links{display:flex;gap:12px 17px;flex-wrap:wrap}
+    .help{margin-top:14px;color:var(--muted);font-size:.92rem}
+    ul,ol{margin:0;padding-left:20px}
+    li + li{margin-top:6px}
+    code{color:#e5edff;background:#17273e;padding:1px 5px;border-radius:4px}
+    .proof{width:100%;height:210px;object-fit:contain;background:#f2f4f8;border-radius:8px;display:block;margin-bottom:11px}
+    .roles{grid-template-columns:repeat(3,1fr)}
+    .roles .proof{height:142px;object-fit:cover;object-position:top}
+    footer{border-top:1px solid var(--stroke);padding:19px 0 29px;color:var(--muted);font-size:.82rem}
+    @media(max-width:720px){nav,.headline,main,footer{width:calc(100% - 30px)}.grid,.roles{grid-template-columns:1fr}.headline{padding:37px 0 45px}header{background-position:58% 50%}}
+  </style>
+</head>
+<body>
+<header>
+  <nav aria-label="Navegación principal">
+    <a href="#panel">LogicStore / UNAPEC</a>
+    <a href="tutoriales/README.html">Manual Windows y Linux</a>
+  </nav>
+  <div class="headline">
+    <p class="eyebrow">Proyecto Integrador Avanzado · Seguridad de Software</p>
+    <h1>Panel de defensa</h1>
+    <p class="sub">Presentación, informes originales y ejecuciones para demostrar la corrección de LogicStore.</p>
+    <div class="actions">
+      <a class="button" href="LogicStore-Defensa-UNAPEC.pptx">Abrir PowerPoint</a>
+      <a class="button alt" href="LogicStore-Informe-Final.pdf">Informe final PDF</a>
+      <a class="button alt" href="Guion-Presentacion.html">Guion de defensa</a>
+    </div>
+  </div>
+</header>
+<main id="panel">
+  <section aria-labelledby="pipeline">
+    <div class="section-head">
+      <h2 id="pipeline">Pipelines de GitHub Actions</h2>
+      <p class="details">3 dic 2026 UTC · <code>cbe7dee</code></p>
+    </div>
+    <div class="grid">
+      <article class="card green">
+        <span class="status">APROBADO · 47231701271</span>
+        <h3>parte3</h3>
+        <p>15 pruebas aprobadas, 0 hallazgos en Semgrep y gate SonarQube A. ZAP sin alertas altas, medias o bajas.</p>
+        <div class="links">
+          <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271" target="_blank" rel="noopener">Abrir ejecución verde ↗</a>
+          <a href="evidencias/checks/tests.trx">Pruebas TRX</a>
+        </div>
+      </article>
+      <article class="card red">
+        <span class="status">BLOQUEADO · 47231711696</span>
+        <h3>evidencia-gate-sast</h3>
+        <p>Semgrep detectó dos hallazgos High al analizar el código archivado de Fase 1 y el job terminó con fallo.</p>
+        <div class="links">
+          <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231711696/job/144700212872" target="_blank" rel="noopener">Abrir job rojo ↗</a>
+          <a href="evidencias/sast-rojo/semgrep-historical.json">Informe High</a>
+        </div>
+      </article>
+    </div>
+    <p class="help">Para lanzar una nueva ejecución, abre el workflow, pulsa <strong>Run workflow</strong> y selecciona <code>evidencia-gate-sast</code> o <code>parte3</code>. Usa una cuenta con permiso de escritura.</p>
+    <div class="actions" style="margin-top:13px">
+      <a class="button" href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/workflows/security.yml" target="_blank" rel="noopener">Abrir workflow para ejecutar ↗</a>
+      <a class="button alt" href="evidencias/jobs-github.json">Metadatos de ambas ejecuciones</a>
+    </div>
+  </section>
+  <section aria-labelledby="scan">
+    <div class="section-head">
+      <h2 id="scan">Capturas originales de los escaneos</h2>
+      <a href="Fuentes-y-Evidencias.html">Abrir índice de evidencias</a>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <a href="evidencias/sonarqube/sonarqube.png"><img class="proof" src="evidencias/sonarqube/sonarqube.png" alt="SonarQube muestra quality gate Passed y seguridad A"></a>
+        <h3>SonarQube Community Build</h3>
+        <div class="links"><a href="evidencias/sonarqube/quality-gate.json">Gate JSON</a><a href="evidencias/sonarqube/security-issues.json">Incidencias de seguridad</a></div>
+      </article>
+      <article class="card">
+        <a href="evidencias/checks/zap/zap.png"><img class="proof" src="evidencias/checks/zap/zap.png" alt="Informe ZAP con cero alertas altas, medias o bajas y dos informativas"></a>
+        <h3>OWASP ZAP Baseline</h3>
+        <div class="links"><a href="evidencias/checks/zap/zap.html">Reporte HTML</a><a href="evidencias/checks/zap/zap.json">Resultado JSON</a><a href="evidencias/zap-historico.json">ZAP histórico</a></div>
+      </article>
+    </div>
+  </section>
+  <section aria-labelledby="tienda">
+    <div class="section-head">
+      <h2 id="tienda">Tienda corregida en Docker</h2>
+      <a href="assets/tienda/capturas.json">Procedencia Playwright</a>
+    </div>
+    <div class="grid roles">
+      <article class="card"><a href="assets/tienda/cliente.png"><img class="proof" src="assets/tienda/cliente.png" alt="Carrito del Cliente con un artículo"></a><h3>Cliente</h3><a href="assets/tienda/catalogo.png">Ver catálogo</a></article>
+      <article class="card"><a href="assets/tienda/vendedor.png"><img class="proof" src="assets/tienda/vendedor.png" alt="Listado de productos propios del Vendedor"></a><h3>Vendedor</h3></article>
+      <article class="card"><a href="assets/tienda/admin.png"><img class="proof" src="assets/tienda/admin.png" alt="Panel administrativo de LogicStore"></a><h3>Admin</h3></article>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="descargas">
+    <h2 id="descargas">Documentación de entrega</h2>
+    <div class="links">
+      <a href="LogicStore-Defensa-UNAPEC.pdf">Diapositivas PDF</a>
+      <a href="Informe-Final.html">Informe HTML</a>
+      <a href="Modelo-de-Amenazas.html">Modelo de amenazas</a>
+      <a href="evidencias/asvs-l2.csv">Matriz ASVS</a>
+      <a href="evidencias/SHA256SUMS.txt">Integridad SHA-256</a>
+      <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/compare/1d64f02...cbe7dee">Diff antes/después ↗</a>
+    </div>
+  </section>
+</main>
+<footer>UNAPEC · ISW · LogicStore</footer>
+</body>
+</html>

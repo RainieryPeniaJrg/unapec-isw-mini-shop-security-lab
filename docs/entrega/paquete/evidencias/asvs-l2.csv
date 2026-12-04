@@ -1,0 +1,254 @@
+ID ASVS 5.0.0,Nivel mínimo,Estado,Evidencia o brecha
+V1.1.1,2,Pendiente de evaluación,
+V1.1.2,2,Pendiente de evaluación,
+V1.2.1,1,Verificado en alcance,Codificación Razor y regresión de comentarios y búsqueda.
+V1.2.2,1,Pendiente de evaluación,
+V1.2.3,1,Pendiente de evaluación,
+V1.2.4,1,Verificado en alcance,"EF Core, consultas SQL parametrizadas y regresión de búsqueda."
+V1.2.5,1,Pendiente de evaluación,
+V1.2.6,2,No aplicable,La aplicación carece de integración LDAP.
+V1.2.7,2,No aplicable,La aplicación carece de procesamiento XPath.
+V1.2.8,2,No aplicable,La aplicación carece de procesamiento LaTeX.
+V1.2.9,2,Pendiente de evaluación,
+V1.3.1,1,No aplicable,Las vistas aceptan texto plano. El producto carece de editores HTML.
+V1.3.2,1,Pendiente de evaluación,
+V1.3.3,2,Pendiente de evaluación,
+V1.3.4,2,No aplicable,El producto carece de cargas o edición de SVG por usuario.
+V1.3.5,2,Pendiente de evaluación,
+V1.3.6,2,Pendiente de evaluación,
+V1.3.7,2,Verificado en alcance,Las vistas Razor se definen como código fijo. El contenido del usuario se pasa como modelo y se codifica.
+V1.3.8,2,No aplicable,El sistema .NET carece de JNDI.
+V1.3.9,2,No aplicable,El sistema emplea Redis para contadores y carece de Memcached.
+V1.3.10,2,Pendiente de evaluación,
+V1.3.11,2,No aplicable,El producto carece de integración SMTP e IMAP.
+V1.4.1,2,Pendiente de evaluación,
+V1.4.2,2,Pendiente de evaluación,
+V1.4.3,2,Pendiente de evaluación,
+V1.5.1,1,No aplicable,La API admite JSON y los formularios HTML previstos. Carece de entrada XML.
+V1.5.2,2,Verificado en alcance,Los controladores enlazan JSON a DTO de aplicación definidos. La API carece de selección de tipos desde el contenido.
+V2.1.1,1,Pendiente de evaluación,
+V2.1.2,2,Pendiente de evaluación,
+V2.1.3,2,Pendiente de evaluación,
+V2.2.1,1,Verificado en alcance,"Atributos de validación y límites en servidor para credenciales, consulta, comentarios, precios y cantidad."
+V2.2.2,1,Verificado en alcance,MVC y API validan y aplican reglas en servidor. Las regresiones llaman a la API directamente.
+V2.2.3,2,Pendiente de evaluación,
+V2.3.1,1,Pendiente de evaluación,
+V2.3.2,2,Pendiente de evaluación,
+V2.3.3,2,Pendiente de evaluación,
+V2.3.4,2,Pendiente de evaluación,
+V2.4.1,2,Parcial,Límite distribuido en autenticación. Queda evaluar las demás funciones.
+V3.2.1,1,Pendiente de evaluación,
+V3.2.2,1,Pendiente de evaluación,
+V3.3.1,1,Verificado en alcance,Cookies de sesión y antifalsificación con Secure y prefijo __Host-.
+V3.3.2,2,Verificado en alcance,SameSite=Strict para ambas cookies y regresión MVC.
+V3.3.3,2,Verificado en alcance,Nombres __Host-LogicStore.Session y __Host-LogicStore.Antiforgery.
+V3.3.4,2,Verificado en alcance,HttpOnly en ambas cookies y regresión de cabeceras.
+V3.4.1,1,Verificado en alcance,HSTS de un año con includeSubDomains en HTTPS y comprobación HTTP.
+V3.4.2,1,Pendiente de evaluación,
+V3.4.3,2,Verificado en alcance,CSP global restrictiva y verificación ZAP.
+V3.4.4,2,Verificado en alcance,X-Content-Type-Options nosniff en el middleware de cabeceras y ZAP.
+V3.4.5,2,Verificado en alcance,Referrer-Policy no-referrer en el middleware de cabeceras.
+V3.4.6,2,Verificado en alcance,CSP frame-ancestors none y verificación de cabeceras.
+V3.5.1,1,Pendiente de evaluación,
+V3.5.2,1,Pendiente de evaluación,
+V3.5.3,1,Pendiente de evaluación,
+V3.5.4,2,Pendiente de evaluación,
+V3.5.5,2,Pendiente de evaluación,
+V3.7.1,2,Pendiente de evaluación,
+V3.7.2,2,Pendiente de evaluación,
+V4.1.1,1,Pendiente de evaluación,
+V4.1.2,2,Pendiente de evaluación,
+V4.1.3,2,Pendiente de evaluación,
+V4.2.1,2,Parcial,Kestrel limita el cuerpo a 64 KiB y el workflow verifica HTTP 413. Queda evaluar intermediarios y todos los mecanismos de delimitación.
+V4.3.1,2,No aplicable,El proyecto carece de endpoints GraphQL.
+V4.3.2,2,No aplicable,El proyecto carece de endpoints GraphQL.
+V4.4.1,1,No aplicable,El proyecto carece de endpoints WebSocket.
+V4.4.2,2,No aplicable,El proyecto carece de endpoints WebSocket.
+V4.4.3,2,No aplicable,El proyecto carece de endpoints WebSocket.
+V4.4.4,2,No aplicable,El proyecto carece de endpoints WebSocket.
+V5.1.1,2,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V5.2.1,1,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V5.2.2,1,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V5.2.3,2,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V5.3.1,1,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V5.3.2,1,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V5.4.1,2,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V5.4.2,2,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V5.4.3,2,No aplicable,El portal carece de cargas de archivos y de descargas definidas por el usuario. Publica recursos estáticos propios.
+V6.1.1,1,Pendiente de evaluación,
+V6.1.2,2,Pendiente de evaluación,
+V6.1.3,2,Pendiente de evaluación,
+V6.2.1,1,Pendiente de evaluación,
+V6.2.2,1,Pendiente de evaluación,
+V6.2.3,1,Pendiente de evaluación,
+V6.2.4,1,Pendiente de evaluación,
+V6.2.5,1,Pendiente de evaluación,
+V6.2.6,1,Pendiente de evaluación,
+V6.2.7,1,Pendiente de evaluación,
+V6.2.8,1,Pendiente de evaluación,
+V6.2.9,2,Pendiente de evaluación,
+V6.2.10,2,Pendiente de evaluación,
+V6.2.11,2,Pendiente de evaluación,
+V6.2.12,2,Pendiente de evaluación,
+V6.3.1,1,Verificado en alcance,Límite Redis compartido y ensayo de bloqueo tras cinco fallos.
+V6.3.2,1,Pendiente de evaluación,
+V6.3.3,2,Verificado en alcance,Contraseña y TOTP obligatorios para MVC y API.
+V6.3.4,2,Verificado en alcance,MVC y API comparten la implementación de autenticación.
+V6.4.1,1,Pendiente de evaluación,
+V6.4.2,1,Pendiente de evaluación,
+V6.4.3,2,Pendiente de evaluación,
+V6.4.4,2,Pendiente de evaluación,
+V6.5.1,2,Verificado en alcance,La base guarda el paso TOTP utilizado. Regresión de reutilización.
+V6.5.2,2,Pendiente de evaluación,
+V6.5.3,2,Verificado en alcance,Otp.NET genera una semilla aleatoria de 160 bits en el enrolamiento.
+V6.5.4,2,Pendiente de evaluación,
+V6.5.5,2,Verificado en alcance,TOTP del paso actual de 30 segundos.
+V6.6.1,2,No aplicable,El producto autentica con TOTP del dispositivo y carece de entrega de códigos por canal separado.
+V6.6.2,2,No aplicable,El producto autentica con TOTP del dispositivo y carece de entrega de códigos por canal separado.
+V6.6.3,2,No aplicable,El producto autentica con TOTP del dispositivo y carece de entrega de códigos por canal separado.
+V6.8.1,2,No aplicable,La autenticación de LogicStore usa una identidad propia. Carece de múltiples IdP.
+V6.8.2,2,Verificado en alcance,JwtBearer valida el token RS256 y requiere una firma válida. La regresión rechaza otros emisores y claves.
+V6.8.3,2,No aplicable,El producto carece de autenticación mediante SAML.
+V6.8.4,2,No aplicable,El producto carece de IdP externo.
+V7.1.1,2,Pendiente de evaluación,
+V7.1.2,2,Pendiente de evaluación,
+V7.1.3,2,Pendiente de evaluación,
+V7.2.1,1,Verificado en alcance,Validación de cookies y JWT en el servidor ASP.NET Core.
+V7.2.2,1,Verificado en alcance,Cookies y JWT emitidos dinámicamente tras autenticación.
+V7.2.3,1,Verificado en alcance,Refresh opaco de 256 bits generado con RandomNumberGenerator.
+V7.2.4,1,Parcial,Cada autenticación emite nuevos tokens. Queda revisar la revocación de sesiones anteriores.
+V7.3.1,2,Parcial,La duración absoluta está configurada. Queda validar expiración específica por inactividad.
+V7.3.2,2,Verificado en alcance,La cookie expira a una hora y el JWT a 15 minutos. La renovación mantiene una expiración absoluta de siete días.
+V7.4.1,1,Parcial,La interfaz cierra su sesión del navegador y la API revoca la familia de renovación. Queda la revocación central de accesos emitidos.
+V7.4.2,1,Pendiente de evaluación,
+V7.4.3,2,Pendiente de evaluación,
+V7.4.4,2,Pendiente de evaluación,
+V7.4.5,2,Pendiente de evaluación,
+V7.5.1,2,Pendiente de evaluación,
+V7.5.2,2,Pendiente de evaluación,
+V7.6.1,2,No aplicable,El producto carece de autenticación federada.
+V7.6.2,2,No aplicable,El producto carece de autenticación federada.
+V8.1.1,1,Pendiente de evaluación,
+V8.1.2,2,Pendiente de evaluación,
+V8.2.1,1,Verificado en alcance,"Policies de Cliente, Vendedor y Admin y regresiones por rol."
+V8.2.2,1,Verificado en alcance,"Comprobaciones por propietario en catálogo, carrito y pedidos."
+V8.2.3,2,Verificado en alcance,"DTO explícitos para edición de productos y líneas, con dueño derivado en servidor."
+V8.3.1,1,Pendiente de evaluación,
+V8.4.1,2,Pendiente de evaluación,
+V9.1.1,1,Verificado en alcance,Firma RS256 comprobada en JwtBearer y pruebas de confianza.
+V9.1.2,1,Verificado en alcance,RS256 es el único algoritmo configurado para emisión y validación.
+V9.1.3,1,Verificado en alcance,Clave de verificación RSA preconfigurada localmente y prueba con emisor ajeno.
+V9.2.1,1,Verificado en alcance,Validación de vigencia y regresión de token vencido.
+V9.2.2,2,Verificado en alcance,Se exige el tipo at+jwt para la API.
+V9.2.3,2,Verificado en alcance,Se exige la audiencia configurada y se prueba una audiencia ajena.
+V9.2.4,2,Pendiente de evaluación,
+V10.1.1,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.1.2,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.2.1,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.2.2,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.3.1,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.3.2,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.3.3,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.3.4,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.4.1,1,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.4.2,1,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.4.3,1,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.4.4,1,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.4.5,1,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect. El control análogo de la API propia se documenta en el informe Blue Team.
+V10.4.6,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.4.7,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.4.8,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect. El control análogo de la API propia se documenta en el informe Blue Team.
+V10.4.9,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect. El control análogo de la API propia se documenta en el informe Blue Team.
+V10.4.10,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.4.11,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.5.1,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.5.2,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.5.3,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.5.4,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.5.5,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.6.1,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.6.2,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.7.1,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.7.2,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V10.7.3,2,No aplicable,LogicStore emite tokens propios y carece de implementación de OAuth u OpenID Connect.
+V11.1.1,2,Pendiente de evaluación,
+V11.1.2,2,Pendiente de evaluación,
+V11.2.1,2,Pendiente de evaluación,
+V11.2.2,2,Pendiente de evaluación,
+V11.2.3,2,Pendiente de evaluación,
+V11.3.1,1,Pendiente de evaluación,
+V11.3.2,1,Pendiente de evaluación,
+V11.3.3,2,Pendiente de evaluación,
+V11.4.1,1,Pendiente de evaluación,
+V11.4.2,2,Pendiente de evaluación,
+V11.4.3,2,Pendiente de evaluación,
+V11.4.4,2,Pendiente de evaluación,
+V11.5.1,2,Pendiente de evaluación,
+V11.6.1,2,Pendiente de evaluación,
+V12.1.1,1,Verificado en alcance,Kestrel limita TLS a 1.2 y 1.3. El workflow comprueba ambas versiones contra el contenedor.
+V12.1.2,2,Parcial,El runtime usa la política criptográfica de la plataforma. Queda verificar toda la lista de suites y su orden.
+V12.1.3,2,No aplicable,La aplicación carece de autenticación mediante certificado cliente.
+V12.2.1,1,Pendiente de evaluación,
+V12.2.2,1,Parcial,El alcance académico usa certificado local y CA verificada en la demo. Los despliegues públicos requieren cadena de confianza pública.
+V12.3.1,2,Parcial,El acceso web usa TLS. La red interna del Compose aún requiere una revisión de cifrado servicio a servicio.
+V12.3.2,2,Pendiente de evaluación,
+V12.3.3,2,Pendiente de evaluación,
+V12.3.4,2,Pendiente de evaluación,
+V13.1.1,2,Pendiente de evaluación,
+V13.2.1,2,Pendiente de evaluación,
+V13.2.2,2,Pendiente de evaluación,
+V13.2.3,2,Pendiente de evaluación,
+V13.2.4,2,Pendiente de evaluación,
+V13.2.5,2,Pendiente de evaluación,
+V13.3.1,2,Parcial,Vault KV v2 de laboratorio y proyección de tres valores. Queda operación productiva.
+V13.3.2,2,Parcial,El token de lectura queda limitado a un secreto durante cinco minutos. Queda revisar permisos de todos los materiales.
+V13.4.1,1,Verificado en alcance,Docker build multietapa publica archivos de runtime. El contexto excluye el directorio .git.
+V13.4.2,2,Verificado en alcance,El Compose de entrega usa la configuración de producción de ASP.NET Core.
+V13.4.3,2,Verificado en alcance,Se sirven archivos estáticos con UseStaticFiles. La app carece de middleware de listado de directorios.
+V13.4.4,2,Pendiente de evaluación,
+V13.4.5,2,Pendiente de evaluación,
+V14.1.1,2,Pendiente de evaluación,
+V14.1.2,2,Pendiente de evaluación,
+V14.2.1,1,Verificado en alcance,Autenticación y renovación envían datos sensibles por cuerpo JSON o encabezado.
+V14.2.2,2,Parcial,Cache-Control no-store en respuestas. Queda verificar infraestructura intermedia.
+V14.2.3,2,Pendiente de evaluación,
+V14.2.4,2,Pendiente de evaluación,
+V14.3.1,1,Pendiente de evaluación,
+V14.3.2,2,Pendiente de evaluación,
+V14.3.3,2,Pendiente de evaluación,
+V15.1.1,1,Pendiente de evaluación,
+V15.1.2,2,Pendiente de evaluación,
+V15.1.3,2,Pendiente de evaluación,
+V15.2.1,1,Pendiente de evaluación,
+V15.2.2,2,Pendiente de evaluación,
+V15.2.3,2,Pendiente de evaluación,
+V15.3.1,1,Pendiente de evaluación,
+V15.3.2,2,Pendiente de evaluación,
+V15.3.3,2,Pendiente de evaluación,
+V15.3.4,2,Pendiente de evaluación,
+V15.3.5,2,Pendiente de evaluación,
+V15.3.6,2,Pendiente de evaluación,
+V15.3.7,2,Pendiente de evaluación,
+V16.1.1,2,Pendiente de evaluación,
+V16.2.1,2,Pendiente de evaluación,
+V16.2.2,2,Pendiente de evaluación,
+V16.2.3,2,Pendiente de evaluación,
+V16.2.4,2,Pendiente de evaluación,
+V16.2.5,2,Pendiente de evaluación,
+V16.3.1,2,Pendiente de evaluación,
+V16.3.2,2,Pendiente de evaluación,
+V16.3.3,2,Pendiente de evaluación,
+V16.3.4,2,Pendiente de evaluación,
+V16.4.1,2,Parcial,Los eventos propios usan plantillas estructuradas. Queda comprobar la codificación de todos los componentes de registro.
+V16.4.2,2,Pendiente de evaluación,
+V16.4.3,2,Pendiente de evaluación,
+V16.5.1,2,Pendiente de evaluación,
+V16.5.2,2,Pendiente de evaluación,
+V16.5.3,2,Pendiente de evaluación,
+V17.1.1,2,No aplicable,"El proyecto carece de WebRTC, servidor TURN, medios en tiempo real y señalización."
+V17.2.1,2,No aplicable,"El proyecto carece de WebRTC, servidor TURN, medios en tiempo real y señalización."
+V17.2.2,2,No aplicable,"El proyecto carece de WebRTC, servidor TURN, medios en tiempo real y señalización."
+V17.2.3,2,No aplicable,"El proyecto carece de WebRTC, servidor TURN, medios en tiempo real y señalización."
+V17.2.4,2,No aplicable,"El proyecto carece de WebRTC, servidor TURN, medios en tiempo real y señalización."
+V17.3.1,2,No aplicable,"El proyecto carece de WebRTC, servidor TURN, medios en tiempo real y señalización."
+V17.3.2,2,No aplicable,"El proyecto carece de WebRTC, servidor TURN, medios en tiempo real y señalización."

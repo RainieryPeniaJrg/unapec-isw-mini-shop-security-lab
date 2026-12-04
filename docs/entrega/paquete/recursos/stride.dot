@@ -1,0 +1,13 @@
+digraph STRIDE {
+  graph [rankdir=TB, bgcolor="#f5f8ff", pad=.3, nodesep=.18, ranksep=.65, fontname="Liberation Sans"];
+  node [shape=box, style="rounded,filled", color="#2a5066", fillcolor="#effaf8", fontcolor="#132039", margin=".18,.16", fontsize=14, fontname="Liberation Sans"];
+  edge [color="#567e97"];
+  app [label="LogicStore · 10 amenazas", fillcolor="#12364a", fontcolor="white"];
+  s [label="Suplantación\nS-01 · S-02"];
+  t [label="Alteración\nT-01 · T-02"];
+  r [label="Repudio\nR-01"];
+  i [label="Divulgación\nI-01 · I-02 · I-03"];
+  d [label="Denegación\nD-01"];
+  e [label="Elevación\nE-01"];
+  app -> {s t r i d e};
+}

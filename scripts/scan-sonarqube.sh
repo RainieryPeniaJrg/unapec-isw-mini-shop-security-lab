@@ -10,8 +10,9 @@ mkdir -p -- "$output"
 output=$(cd -- "$output" && pwd)
 scratch=$(mktemp -d)
 server=
+retain=false
 cleanup() {
-    if [[ -n $server ]]; then docker stop "$server" >/dev/null || true; fi
+    if [[ -n $server && $retain == false ]]; then docker stop "$server" >/dev/null || true; fi
     rm -rf -- "$scratch"
 }
 trap cleanup EXIT
@@ -20,7 +21,11 @@ revision=$(git -C "$repository" rev-parse HEAD)
 mkdir -p -- "$scratch/checkout"
 git -C "$repository" archive "$revision" src/MiniShop.Api .editorconfig | tar -x -C "$scratch/checkout"
 base="http://127.0.0.1:$port"
-server=$(docker run --detach --rm --publish "127.0.0.1:$port:9000" \
+server_options=()
+if [[ -n ${SONAR_CONTAINER_NAME:-} ]]; then
+    server_options+=(--name "$SONAR_CONTAINER_NAME")
+fi
+server=$(docker run --detach --rm "${server_options[@]}" --publish "127.0.0.1:$port:9000" \
     --env SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true \
     sonarqube:26.11.0.134175-community)
 ready=false
@@ -104,8 +109,13 @@ if (( scan_status != 0 )); then
 fi
 jq -e '.projectStatus.status == "OK" and (.projectStatus.conditions | length > 0)' "$output/quality-gate.json"
 
-browser=$(command -v google-chrome || command -v chromium)
-"$browser" --headless --no-sandbox --disable-background-networking \
-    --user-data-dir="$scratch/browser" --window-size=1365,1024 --virtual-time-budget=15000 \
-    --screenshot="$output/sonarqube.png" "$base/dashboard?id=$project"
-test -s "$output/sonarqube.png"
+if [[ ${SONAR_CAPTURE:-1} == 1 ]]; then
+    browser=$(command -v google-chrome || command -v chromium)
+    "$browser" --headless --no-sandbox --disable-background-networking \
+        --user-data-dir="$scratch/browser" --window-size=1365,1024 --virtual-time-budget=15000 \
+        --screenshot="$output/sonarqube.png" "$base/dashboard?id=$project"
+    test -s "$output/sonarqube.png"
+fi
+if [[ ${SONAR_KEEP_RUNNING:-0} == 1 ]]; then
+    retain=true
+fi

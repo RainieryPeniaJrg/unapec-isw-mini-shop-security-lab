@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guion de exposición · 16 a 19 minutos</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="index.html">Volver al panel de defensa</a></nav><h1 id="guion-de-exposicion-16-a-19-minutos">Guion de exposición · 16 a 19 minutos</h1>
+<p>Abre el <a href="index.html">panel de defensa</a>, las dos ejecuciones terminadas y la tienda local. Prueba el proyector con el PPTX en modo presentación. Los clics revelan conclusiones en algunas diapositivas. Si abres el PDF, el contenido ya aparece completo. Usa sesiones de navegador separadas para Cliente, Vendedor y Admin. <a href="Guia-Linux.html">Guía Linux</a></p>
+<table>
+<thead>
+<tr>
+<th>Diapositiva</th>
+<th style="text-align: right;">Tiempo</th>
+<th>Qué decir o mostrar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 · LogicStore</td>
+<td style="text-align: right;">0:35</td>
+<td>«Construimos una tienda real de laboratorio y conservamos pruebas del cambio entre dos revisiones de Git». Presenta al equipo.</td>
+</tr>
+<tr>
+<td>2 · Cinco hallazgos, quince pruebas</td>
+<td style="text-align: right;">0:45</td>
+<td>Presenta los cinco hallazgos revisados, las 15 pruebas aprobadas y los dos resultados opuestos del mismo workflow.</td>
+</tr>
+<tr>
+<td>3 · Una tienda con tres responsabilidades</td>
+<td style="text-align: right;">0:50</td>
+<td>Señala el catálogo, el carrito, la gestión propia y la administración. Explica que las capturas provienen de tres sesiones y datos sintéticos.</td>
+</tr>
+<tr>
+<td>4 · Dónde cambia la confianza</td>
+<td style="text-align: right;">0:55</td>
+<td>Sigue el recorrido navegador → app → PostgreSQL. Cita búsqueda, login, comentarios y operaciones por ID. Distingue el modelo de Fase 1 de la incorporación de Redis y Vault en la fase final.</td>
+</tr>
+<tr>
+<td>5 · Diez amenazas STRIDE</td>
+<td style="text-align: right;">0:50</td>
+<td>Enumera las seis clasificaciones y usa la lectura de pedidos y la escritura de carrito como ejemplos de dos tipos de impacto sobre recursos.</td>
+</tr>
+<tr>
+<td>6 · Impacto histórico</td>
+<td style="text-align: right;">1:00</td>
+<td>Presenta los cinco CVSS. Para IDOR/JWT explica el alcance sin cambio y la calificación 8.1. Si el equipo dispone del material original, muestra los extractos de Burp. Registra su ausencia si sigue pendiente.</td>
+</tr>
+<tr>
+<td>7 · Consulta y salida</td>
+<td style="text-align: right;">0:55</td>
+<td>Muestra la corrección de las consultas EF y de la salida Razor. Lleva la evidencia de pruebas y las cabeceras HTTPS en pestañas listas.</td>
+</tr>
+<tr>
+<td>8 · Rol y propiedad</td>
+<td style="text-align: right;">1:10</td>
+<td>Navega a la sección admin con Cliente y luego con Admin. Enseña el 403 y el 200 para esas identidades. Señala la regresión que cubre lectura y escritura por propietario.</td>
+</tr>
+<tr>
+<td>9 · Identidad y tokens</td>
+<td style="text-align: right;">1:00</td>
+<td>Muestra respuesta uniforme, redistribución del límite usando Redis, bloqueo tras cinco errores, TOTP y la ventana de 15 minutos. Localiza la prueba de rotación.</td>
+</tr>
+<tr>
+<td>10 · Aislamiento y secretos</td>
+<td style="text-align: right;">0:40</td>
+<td>Señala Vault KV v2, no-root, TLS y el rechazo por tamaño. Abre los archivos de evidencia sin exponer claves ni factores.</td>
+</tr>
+<tr>
+<td>11 · El pipeline</td>
+<td style="text-align: right;">0:50</td>
+<td>Muestra el YAML y el orden de lectura de los jobs. Explica cómo SAST, SCA y DAST se complementan.</td>
+</tr>
+<tr>
+<td>12 · Verde y rojo</td>
+<td style="text-align: right;">1:40</td>
+<td>Abre ambos runs. Rojo → <code>sast</code> → gate histórico fallido, luego verde → <code>sast</code> y <code>checks</code> aprobados. El gate rojo evalúa el código archivado <code>1d64f02</code>. Deja clara la modalidad y su aceptación docente pendiente.</td>
+</tr>
+<tr>
+<td>13 · SonarQube</td>
+<td style="text-align: right;">0:45</td>
+<td>Abre el tablero original y el JSON. Enseña el gate Passed y A de seguridad. Menciona las siete incidencias de mantenibilidad y que las pruebas se acreditan en el TRX.</td>
+</tr>
+<tr>
+<td>14 · OWASP ZAP</td>
+<td style="text-align: right;">0:50</td>
+<td>Enseña el reporte real y los cuatro conteos. Explica el alcance pasivo. Las alertas históricas sirven como contraste contextual.</td>
+</tr>
+<tr>
+<td>15 · ASVS</td>
+<td style="text-align: right;">0:45</td>
+<td>Explica los cuatro estados. Usa un ejemplo de cookies o TOTP y declara que la evaluación formal L2 sigue pendiente.</td>
+</tr>
+<tr>
+<td>16 · Defensa en vivo</td>
+<td style="text-align: right;">3:30</td>
+<td>Alterna al panel gráfico, muestra el recorrido autorizado, contrasta regresiones y pide ambas ejecuciones nuevas si hay tiempo. Abre las ya terminadas mientras corren.</td>
+</tr>
+<tr>
+<td>17 · Cierre y evidencias</td>
+<td style="text-align: right;">0:45</td>
+<td>Recapitula la trazabilidad por SHA. Indica entregables, material Burp pendiente, aceptación del gate rojo y brecha ASVS.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="comprobaciones-para-demostrar-en-vivo">Comprobaciones para demostrar en vivo</h2>
+<ol>
+<li><strong>Tienda.</strong> En el perfil Vendedor crea, edita y elimina un producto propio. En Cliente agrega un producto al carrito, cambia la cantidad y confirma el pedido. En Admin abre su panel. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/docs/fase2/defensa-paso-a-paso.md">Guía del repositorio</a></li>
+<li><strong>Regresiones.</strong> Abre el <a href="evidencias/checks/tests.trx">TRX oficial</a> y localiza <code>SearchMatchesLiteralTextAndRejectsExcessiveInput</code>, <code>CommentsRenderAsTextAndHttpsSessionHasSecurityHeaders</code>, <code>OwnersAndRolePoliciesCoverReadsWritesAndCheckout</code>, <code>LoginIsUniformAndLocksOnTheFifthFailure</code> y <code>JwtUsesRs256AndRejectsExpiredOrOtherTrustConfigurations</code>. Muestra también <code>RefreshRotatesAtomicallyAndReplayRevokesTheFamily</code>. Si el entorno .NET de pruebas ya está preparado, ejecútalas en vivo. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/tests/README.md">Preparación de integración</a></li>
+<li><strong>Gate rojo.</strong> Abre el job oficial. Señala que el gate detuvo el run y abre el JSON con los dos High. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231711696/job/144700212872">Job rojo</a> · <a href="evidencias/sast-rojo/semgrep-historical.json">Artefacto local</a></li>
+<li><strong>Gate verde.</strong> Abre el run oficial y presenta el SHA, los pasos aprobados, SonarQube y ZAP. En <strong>Run workflow</strong> se elige la rama de cada nuevo run. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271">Run verde</a></li>
+<li><strong>Preguntas y cierre.</strong> Usa el informe y muestra la carta breve a gerencia. Entrega el ZIP con el PPTX, los PDF y los artefactos fuente. <a href="Informe-Final.html">Informe final</a></li>
+</ol></main></body></html>

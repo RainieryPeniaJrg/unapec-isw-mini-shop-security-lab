@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LogicStore · Entrega final UNAPEC</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="index.html">Volver al panel de defensa</a></nav><h1 id="logicstore-entrega-final-unapec">LogicStore · Entrega final UNAPEC</h1>
+<p>Paquete de <strong>Seguridad de Software (ISW)</strong> para el Proyecto Integrador Avanzado. Abre <a href="index.html">index.html</a> con tu navegador para acceder a la evidencia, el guion y los controles gráficos de la defensa.</p>
+<table>
+<thead>
+<tr>
+<th>Qué necesitas</th>
+<th>Abre este archivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presentar y editar</td>
+<td><a href="LogicStore-Defensa-UNAPEC.pptx">PowerPoint editable</a></td>
+</tr>
+<tr>
+<td>Presentar con cualquier lector PDF</td>
+<td><a href="LogicStore-Defensa-UNAPEC.pdf">Diapositivas en PDF</a></td>
+</tr>
+<tr>
+<td>Entregar a evaluación</td>
+<td><a href="LogicStore-Informe-Final.pdf">Informe final PDF</a> · <a href="Informe-Final.html">Fuente Markdown</a></td>
+</tr>
+<tr>
+<td>Preparar Windows o Linux</td>
+<td><a href="tutoriales/README.html">Manual completo</a></td>
+</tr>
+<tr>
+<td>Ensayar y operar</td>
+<td><a href="Guion-Presentacion.html">Guion de exposición</a> · <a href="Guia-Linux.html">Guía Linux</a></td>
+</tr>
+<tr>
+<td>Verificar fuentes</td>
+<td><a href="Fuentes-y-Evidencias.html">Índice de evidencia</a> · <a href="evidencias/SHA256SUMS.txt">Sumas SHA-256</a></td>
+</tr>
+<tr>
+<td>Modelo y recursos gráficos</td>
+<td><a href="Modelo-de-Amenazas.html">DFD y STRIDE en Markdown</a> · <a href="assets/dfd.svg">DFD SVG</a> · <a href="assets/stride.svg">STRIDE SVG</a></td>
+</tr>
+<tr>
+<td>Regenerar recursos</td>
+<td><a href="recursos/generar_pptx.py">Generador PPTX</a> · <a href="recursos/generar_informe.py">Generador del informe</a> · <a href="recursos/capturar_tienda.py">Capturas Playwright</a></td>
+</tr>
+</tbody>
+</table>
+<p>La evidencia de CI pertenece a <strong>cbe7dee</strong>. El run verde es <strong>47231701271</strong> y el rojo es <strong>47231711696</strong>. La exposición, la evidencia original de Burp y la aceptación académica del gate histórico quedan a cargo del equipo. La matriz ASVS registra el alcance verificado y lo que falta evaluar. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/tree/parte3">Repositorio</a></p></main></body></html>

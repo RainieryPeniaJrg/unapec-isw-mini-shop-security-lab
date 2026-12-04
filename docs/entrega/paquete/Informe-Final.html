@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LogicStore · Informe final Blue Team</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="index.html">Volver al panel de defensa</a></nav><h1 id="logicstore-informe-final-blue-team">LogicStore · Informe final Blue Team</h1>
+<p><strong>UNAPEC · Seguridad de Software (ISW) · Proyecto Integrador Avanzado</strong><br />
+<strong>Ciclo completo de Red Team + Blue Team en una aplicación real</strong><br />
+Equipo LogicStore · Entrega de referencia del 3 de diciembre de 2026</p>
+<h2 id="decision-de-entrega">Decisión de entrega</h2>
+<p>La rama <code>parte3</code> de LogicStore implementa y verifica las correcciones de los cinco hallazgos del laboratorio. La ejecución verde <strong>47231701271</strong> asocia las pruebas, el análisis estático, los escaneos y las comprobaciones de infraestructura con el commit <strong>cbe7dee58650920092fc13d0b733d297417f13c5</strong>. La ejecución roja <strong>47231711696</strong> demuestra que Semgrep bloquea los dos hallazgos High al evaluar la referencia histórica <code>1d64f02</code>. El equipo académico debe adjuntar la evidencia original de Burp, presentar la defensa y confirmar con el docente la modalidad del gate rojo. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab">Repositorio</a> · <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271">Run verde</a> · <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231711696">Run rojo</a></p>
+<h2 id="1-aplicacion-y-alcance">1. Aplicación y alcance</h2>
+<p>LogicStore es una tienda propia en .NET 10, ASP.NET Core MVC/Razor y API REST, PostgreSQL, Redis y Docker Compose, con código versionado en Git. Cliente inicia sesión, compra y consulta sus pedidos. Vendedor gestiona sus productos. Admin accede a la administración. La muestra usa identidades, productos, carritos y pedidos sintéticos. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/tree/parte3">Rama corregida</a> · <a href="Fuentes-y-Evidencias.html">Capturas y procedencia</a></p>
+<h2 id="2-threat-modeling-y-cvss">2. Threat modeling y CVSS</h2>
+<p>En el DFD de Fase 1 hay límites entre navegador y aplicación, herramientas de evaluación y laboratorio, aplicación y PostgreSQL, y contenedor y host. Los activos incluyen identidad y roles, sesión/JWT, catálogo y precios, comentarios, carritos, pedidos y disponibilidad. Los puntos de entrada incluyen login, búsqueda, comentarios, operaciones por ID y administración. La arquitectura final incorpora Redis y Vault. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/threat-model/dfd.md">DFD</a> · <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/threat-model/stride.md">STRIDE completo</a></p>
+<table>
+<thead>
+<tr>
+<th>STRIDE</th>
+<th>Amenazas registradas</th>
+<th>Activo o flujo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S · Suplantación</td>
+<td>S-01 enumeración de identidades · S-02 suplantación por token</td>
+<td>Autenticación y roles</td>
+</tr>
+<tr>
+<td>T · Alteración</td>
+<td>T-01 manipulación de consultas · T-02 escritura sobre un recurso ajeno</td>
+<td>Catálogo y carrito</td>
+</tr>
+<tr>
+<td>R · Repudio</td>
+<td>R-01 falta de trazabilidad atribuible</td>
+<td>Cambios de producto/pedido</td>
+</tr>
+<tr>
+<td>I · Divulgación</td>
+<td>I-01 exposición de sesión · I-02 lectura de recursos ajenos · I-03 enumeración de usuarios</td>
+<td>Sesión, pedidos e identidades</td>
+</tr>
+<tr>
+<td>D · Denegación</td>
+<td>D-01 volumen abusivo de intentos de login</td>
+<td>Disponibilidad</td>
+</tr>
+<tr>
+<td>E · Elevación</td>
+<td>E-01 acceso administrativo desde Cliente</td>
+<td>Funciones privilegiadas</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Hallazgo</th>
+<th>Vector base CVSS v3.1</th>
+<th>Resultado histórico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1-10 · SQLi ciega · <strong>5.3 media</strong></td>
+<td><code>AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td>Registros de extracción de metadatos de la base y nombres de tablas.</td>
+</tr>
+<tr>
+<td>F1-11 · XSS almacenado · <strong>6.8 media</strong></td>
+<td><code>AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:N/A:N</code></td>
+<td>Registros de exposición de la sesión ficticia desde contenido persistente.</td>
+</tr>
+<tr>
+<td>F1-12 · IDOR/BOLA · <strong>8.1 alta</strong></td>
+<td><code>AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</code></td>
+<td>Registro de lectura de un pedido, lectura y edición de un carrito ajeno y acceso administrativo.</td>
+</tr>
+<tr>
+<td>F1-13 · Autenticación débil · <strong>5.3 media</strong></td>
+<td><code>AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N</code></td>
+<td>Registros de enumeración y de intentos sin limitación.</td>
+</tr>
+<tr>
+<td>F1-14 · JWT con secreto débil · <strong>8.1 alta</strong></td>
+<td><code>AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N</code></td>
+<td>Registro de elevación de Cliente a Admin por una debilidad de firma.</td>
+</tr>
+</tbody>
+</table>
+<p>Los vectores llevan el prefijo <code>CVSS:3.1/</code>. Se usan los puntajes recalculados por la revisión final. Para F1-12 y F1-14 se aplicó <code>S:U</code> porque la autoridad de seguridad es la misma aplicación. Las imágenes históricas de Burp del repositorio se identificaron como ilustraciones. La grabación y la sesión de Burp original siguen pendientes. Si se exige evidencia histórica de edición de un pedido, también queda pendiente. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/docs/fase1/cvss-verificado.md">Informe CVSS y fuentes</a> · <a href="https://www.first.org/cvss/v3.1/specification-document">Especificación FIRST</a></p>
+<h2 id="3-secure-coding-antes-despues-y-evidencia">3. Secure coding · antes, después y evidencia</h2>
+<table>
+<thead>
+<tr>
+<th>Hallazgo</th>
+<th>Antes</th>
+<th>Después</th>
+<th>Verificación final</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F1-10</td>
+<td>Ruta histórica de búsqueda construía SQL con datos de entrada.</td>
+<td>LINQ/EF Core parametrizado. SQL explícito para bloqueos transaccionales con parámetros. Lista permitida en DTO de identidad/TOTP y búsqueda de texto libre validada por longitud y caracteres de control.</td>
+<td><code>SearchMatchesLiteralTextAndRejectsExcessiveInput</code>.</td>
+</tr>
+<tr>
+<td>F1-11</td>
+<td>Una vista renderizaba directamente contenido persistente.</td>
+<td>Razor codifica el contenido, CSP restrictiva, protección CSRF y cookies <code>HttpOnly</code>, <code>Secure</code> y <code>SameSite=Strict</code>.</td>
+<td><code>CommentsRenderAsTextAndHttpsSessionHasSecurityHeaders</code>.</td>
+</tr>
+<tr>
+<td>F1-12</td>
+<td>El contexto del rol y el propietario quedaba fuera de verificaciones de rutas.</td>
+<td>Middleware de autenticación y autorización con policies RBAC. La capa de servicio valida ownership como atributo del recurso para carrito, pedido y producto.</td>
+<td><code>OwnersAndRolePoliciesCoverReadsWritesAndCheckout</code>.</td>
+</tr>
+<tr>
+<td>F1-13</td>
+<td>El login distinguía cuentas y no limitaba intentos.</td>
+<td>Respuesta uniforme, bcrypt con costo 12, Redis compartido, bloqueo por cuenta a los 5 fallos durante 15 minutos y TOTP de un solo uso vía Otp.NET.</td>
+<td><code>LoginIsUniformAndLocksOnTheFifthFailure</code> y <code>RedisSharesAuthenticationLimitAcrossHostsAndEntryPoints</code>.</td>
+</tr>
+<tr>
+<td>F1-14</td>
+<td>El token usaba una firma simétrica con secreto débil.</td>
+<td>RS256, validación de emisor y audiencia, 15 minutos, refresh opaco con hash en PostgreSQL, rotación atómica y revocación de familia ante reutilización.</td>
+<td><code>JwtUsesRs256AndRejectsExpiredOrOtherTrustConfigurations</code> y <code>RefreshRotatesAtomicallyAndReplayRevokesTheFamily</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Vault KV v2 entrega tres valores sensibles de configuración con una política de lectura acotada. La aplicación también admite configuración por entorno y mantiene archivos locales de configuración, certificados y factores fuera de Git. El .NET equivalente de las librerías TOTP de la consigna es Otp.NET. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/compare/1d64f02...cbe7dee">Diff Git antes y después</a> · <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/tests/MiniShop.Api.Tests/BlueTeamTests.cs">Suite Blue Team</a> · <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/SECURITY.md">Secretos</a></p>
+<h2 id="4-devsecops-revision-y-resultados">4. DevSecOps · revisión y resultados</h2>
+<table>
+<thead>
+<tr>
+<th>Capa</th>
+<th>Resultado observado</th>
+<th>Evidencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pruebas</td>
+<td>15 aprobadas, 0 fallidas.</td>
+<td><a href="evidencias/checks/tests.trx">TRX</a></td>
+</tr>
+<tr>
+<td>SAST · Semgrep</td>
+<td>0 hallazgos en código final. 2 High en el histórico, F1-10 y F1-11. El job rojo falló en el gate estático.</td>
+<td><a href="evidencias/sast/semgrep-current.json">Final</a> · <a href="evidencias/sast-rojo/semgrep-historical.json">Rojo</a></td>
+</tr>
+<tr>
+<td>SAST · SonarQube</td>
+<td>Community Build, quality gate <code>UNAPEC Security</code> aprobado con calificación A y 0 incidencias de seguridad. El tablero indica 7 incidencias de mantenibilidad.</td>
+<td><a href="evidencias/sonarqube/sonarqube.png">Tablero</a> · <a href="evidencias/sonarqube/quality-gate.json">Gate</a></td>
+</tr>
+<tr>
+<td>SCA</td>
+<td>NuGet sin paquetes vulnerables reportados en app y pruebas. Trivy sin vulnerabilidades CRITICAL en la imagen y dentro del filtro aplicado al filesystem.</td>
+<td><a href="evidencias/checks/nuget-app.json">NuGet app</a> · <a href="evidencias/checks/nuget-tests.json">NuGet tests</a> · <a href="evidencias/checks/trivy-fs.json">Trivy FS</a> · <a href="evidencias/checks/trivy-image.json">Trivy imagen</a></td>
+</tr>
+<tr>
+<td>DAST · OWASP ZAP</td>
+<td>Baseline pasivo del contenedor HTTPS. 0 altas, 0 medias, 0 bajas y 2 informativas. El informe histórico tiene 2 medias, 5 bajas y 4 informativas en otra versión y alcance de escáner.</td>
+<td><a href="evidencias/checks/zap/zap.html">ZAP HTML final</a> · <a href="evidencias/zap-historico.json">ZAP JSON histórico</a></td>
+</tr>
+<tr>
+<td>Contenedor y secretos</td>
+<td>Dockerfile multietapa y proceso no root. Vault proyectó 3 valores, TLS 1.2 y 1.3 se verificaron y un cuerpo excedido recibió HTTP 413.</td>
+<td><a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/.github/workflows/security.yml">Workflow</a> · <a href="evidencias/checks/vault.txt">Vault</a> · <a href="evidencias/checks/transport.txt">TLS</a></td>
+</tr>
+</tbody>
+</table>
+<p>El gate de SonarQube mide la condición de seguridad configurada. El panel documenta alcance limitado del análisis Community Build y 0.0 % de cobertura importada. Las 15 pruebas se verifican de forma independiente en el TRX. El job opcional de SonarQube Cloud quedó omitido. El rojo se obtiene al analizar el árbol archivado de forma estática, con aceptación docente pendiente para la condición de reintroducción. ZAP pasivo prueba las rutas descubiertas en su contexto, mientras las regresiones cubren autorización, autenticación y sesiones. <a href="evidencias/jobs-github.json">Pasos GitHub</a> · <a href="evidencias/checks/zap/zap-plan.yaml">Plano ZAP</a> · <a href="evidencias/sonarqube/quality-gate.json">Política de calidad Sonar</a></p>
+<h2 id="5-asvs-500-hasta-nivel-2">5. ASVS 5.0.0 hasta nivel 2</h2>
+<p>De 253 requisitos de L1 y L2, <strong>40</strong> están verificados en el alcance, <strong>12</strong> parciales, <strong>69</strong> fuera de aplicación por diseño y <strong>132</strong> pendientes de evaluación. La matriz enlaza controles de codificación y consultas V1.2, sesiones y cabeceras V3, TOTP V6 y otras verificaciones del proyecto. La evaluación formal de conformidad integral L2 sigue abierta. <a href="evidencias/asvs-l2.csv">Matriz ASVS</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></p>
+<h2 id="6-carta-de-remediacion-a-gerencia">6. Carta de remediación a gerencia</h2>
+<p>Estimada gerencia:</p>
+<p>La revisión inicial reveló riesgos para la confidencialidad de sesiones y pedidos y el acceso a funciones administrativas. La versión corregida restringe cada operación al rol y al dueño autorizado. El acceso exige un segundo factor, los intentos se limitan y las credenciales temporales se renuevan de forma controlada. El pipeline conserva pruebas del código entregado y puede detener cambios que reproduzcan patrones detectados.</p>
+<p>El equipo de desarrollo mantiene las pruebas de autorización y autenticación. La operación custodia claves y factores y revisa los resultados de cada ejecución. La evaluación integral ASVS y la validación académica de la evidencia histórica se completan como actividades de cierre.</p>
+<p>Atentamente,<br />
+Equipo LogicStore</p>
+<h2 id="7-lecciones-aprendidas">7. Lecciones aprendidas</h2>
+<ul>
+<li>La autorización debe comprobarse en el servidor para cada recurso. Las pruebas deben incluir permisos válidos y denegados.</li>
+<li>La parametrización y la codificación contextual son controles distintos. CSP y cookies limitan el impacto del contenido persistente.</li>
+<li>Los reintentos y las instancias concurrentes cuentan para login y renovación. Redis y las transacciones permiten comprobar ese comportamiento.</li>
+<li>Los reportes necesitan un SHA, un alcance y una fecha. Los escáneres y las pruebas de integración responden preguntas diferentes.</li>
+</ul>
+<h2 id="8-matriz-de-la-rubrica-y-defensa">8. Matriz de la rúbrica y defensa</h2>
+<table>
+<thead>
+<tr>
+<th>Criterio final</th>
+<th style="text-align: right;">Peso</th>
+<th>Evidencia y estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pentesting real con Burp</td>
+<td style="text-align: right;">25 %</td>
+<td>Historial registrado para cinco casos y reporte ZAP histórico. Original de Burp y video pendientes.</td>
+</tr>
+<tr>
+<td>Threat Model y CVSS</td>
+<td style="text-align: right;">15 %</td>
+<td>DFD, 10 amenazas STRIDE y 5 vectores CVSS recalculados.</td>
+</tr>
+<tr>
+<td>Secure Coding</td>
+<td style="text-align: right;">30 %</td>
+<td>Controles vinculados al diff, a regresiones y a la verificación funcional.</td>
+</tr>
+<tr>
+<td>DevSecOps</td>
+<td style="text-align: right;">20 %</td>
+<td>Runs oficiales de CI, capturas SonarQube/ZAP y evidencia de rechazo SAST.</td>
+</tr>
+<tr>
+<td>Documentación y defensa</td>
+<td style="text-align: right;">10 %</td>
+<td>Informe, guion, panel y matriz ASVS. Exposición en vivo pendiente.</td>
+</tr>
+</tbody>
+</table>
+<p>Para la exposición, abre el panel local, muestra una regresión por hallazgo y compara los dos runs archivados. Desde Actions se pueden solicitar nuevas ejecuciones en ambas ramas. Deja visibles como respaldo las ya terminadas. <a href="Guion-Presentacion.html">Guion de presentación</a> · <a href="Guia-Linux.html">Guía Linux</a> · <a href="Fuentes-y-Evidencias.html">Índice de evidencias</a></p>
+<h2 id="anexo-visual-capturas-originales-del-run-verde">Anexo visual · capturas originales del run verde</h2>
+<div class="scan-proof">
+  <figure>
+    <img src="evidencias/sonarqube/sonarqube.png" alt="Tablero de SonarQube: quality gate Passed y seguridad A">
+    <figcaption>SonarQube · gate UNAPEC Security · artefacto 15785134436.</figcaption>
+  </figure>
+  <figure>
+    <img src="evidencias/checks/zap/zap.png" alt="ZAP: cero alertas altas, medias o bajas y dos informativas">
+    <figcaption>OWASP ZAP Baseline · artefacto 15786313527.</figcaption>
+  </figure>
+</div>
+
+<p>Las capturas a resolución original, los resultados sin resumir y sus sumas SHA-256 están en el paquete de evidencias. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271/job/144700179998">Job SonarQube</a> · <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271/job/144700179784">Job checks</a></p></main></body></html>

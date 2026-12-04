@@ -1,0 +1,3 @@
+TLS 1.2 aceptado con certificado verificado.
+TLS 1.3 aceptado con certificado verificado.
+Cuerpo mayor al límite rechazado con HTTP 413.

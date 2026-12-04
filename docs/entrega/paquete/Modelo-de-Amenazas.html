@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modelo de amenazas · LogicStore</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="index.html">Volver al panel de defensa</a></nav><h1 id="modelo-de-amenazas-logicstore">Modelo de amenazas · LogicStore</h1>
+<p>Diagrama de Fase 1 y registro de cobertura STRIDE. El entorno final agrega Redis, Vault y renovación rotativa.</p>
+<p><img alt="DFD visual de Fase 1" src="assets/dfd.svg" /></p>
+<pre><code class="language-mermaid">flowchart LR
+    U[&quot;Cliente · Vendedor · Admin&quot;]
+    Z[&quot;Herramientas de evaluación&quot;]
+    A[&quot;ASP.NET Core MVC + API&quot;]
+    D[(&quot;PostgreSQL&quot;)]
+    L[&quot;Salida de logs&quot;]
+    U --&gt;|&quot;Formularios, IDs, sesión o JWT&quot;| A
+    A --&gt;|&quot;HTML / JSON&quot;| U
+    Z --&gt;|&quot;Tráfico de evaluación en loopback&quot;| A
+    A --&gt;|&quot;EF Core / Npgsql&quot;| D
+    A --&gt;|&quot;Eventos de operación&quot;| L
+</code></pre>
+<p>Los límites de confianza separan el navegador de la aplicación, las herramientas del servicio de laboratorio, la aplicación del proceso PostgreSQL y el contenedor del host. La identidad, la sesión, los datos del catálogo, los comentarios, los carritos y los pedidos requieren controles específicos.</p>
+<p><img alt="Diagrama visual STRIDE" src="assets/stride.svg" /></p>
+<pre><code class="language-mermaid">flowchart TB
+    A[&quot;LogicStore · 10 amenazas&quot;]
+    A --&gt; S[&quot;Suplantación · S-01 / S-02&quot;]
+    A --&gt; T[&quot;Alteración · T-01 / T-02&quot;]
+    A --&gt; R[&quot;Repudio · R-01&quot;]
+    A --&gt; I[&quot;Divulgación · I-01 / I-02 / I-03&quot;]
+    A --&gt; D[&quot;Denegación · D-01&quot;]
+    A --&gt; E[&quot;Elevación · E-01&quot;]
+</code></pre>
+<p><a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/threat-model/stride.md">Registro STRIDE completo y activos por escenario</a> · <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/threat-model/dfd.md">DFD fuente</a> · <a href="Informe-Final.html#2-threat-modeling-y-cvss">Vectores y verificación CVSS</a></p></main></body></html>

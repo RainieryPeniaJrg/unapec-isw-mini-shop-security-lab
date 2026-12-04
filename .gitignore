@@ -101,3 +101,10 @@ Desktop.ini
 
 # Codex/workspace-local metadata
 .codex/
+
+# Reviewed test reports preserved in the UNAPEC deliverable
+!/docs/entrega/paquete/evidencias/checks/tests.trx
+!/docs/entrega/evidencia-demo-local/tests.trx
+
+# LibreOffice document locks
+.~lock.*#

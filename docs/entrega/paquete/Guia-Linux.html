@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux · panel gráfico, pipeline y defensa</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="index.html">Volver al panel de defensa</a></nav><h1 id="linux-panel-grafico-pipeline-y-defensa">Linux · panel gráfico, pipeline y defensa</h1>
+<h2 id="1-abrir-la-mesa-de-control">1. Abrir la mesa de control</h2>
+<p>Extrae el ZIP completo y abre <a href="index.html">index.html</a> con Firefox o Chromium. El panel funciona en local con los informes guardados y abre GitHub para las acciones en remoto.</p>
+<pre><code class="language-bash">xdg-open ./index.html
+</code></pre>
+<p>En escritorios GNOME puedes usar el lanzador gráfico con Zenity. Abre el panel o las ejecuciones seleccionadas con el navegador predeterminado.</p>
+<pre><code class="language-bash">bash recursos/abrir_panel.sh
+</code></pre>
+<h2 id="2-ejecutar-las-dos-ramas-desde-el-navegador">2. Ejecutar las dos ramas desde el navegador</h2>
+<ol>
+<li>Inicia sesión en GitHub con una cuenta que tenga permiso de escritura en el repositorio.</li>
+<li>Abre <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/workflows/security.yml">Actions → security</a>. El workflow de <code>main</code> ya declara <code>workflow_dispatch</code>.</li>
+<li>Pulsa <strong>Run workflow</strong>, elige <strong>evidencia-gate-sast</strong> en <strong>Branch</strong> y confirma. El job <code>sast</code> debe fallar en <strong>Semgrep gate against the archived source</strong>. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231711696">Ejecución roja verificada</a></li>
+<li>Repite en <strong>parte3</strong>. Abre <strong>sast</strong>, <strong>checks</strong> y <strong>sonarqube</strong>. La barra de resumen y la sección <strong>Artifacts</strong> permiten seguir los pasos y descargar los informes. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271">Ejecución verde verificada</a></li>
+</ol>
+<p>El panel estático abre la vista oficial de Actions. El lanzamiento y la autorización ocurren en GitHub. Confirma la rama en la interfaz antes de ejecutar. Mantén a la vista las dos ejecuciones terminadas mientras las nuevas corren. <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow">Documentación oficial de ejecución manual</a></p>
+<h2 id="3-mostrar-la-aplicacion-y-los-escaneos">3. Mostrar la aplicación y los escaneos</h2>
+<ul>
+<li><strong>Firefox o Chromium.</strong> Abre la tienda HTTPS en loopback con su certificado local, y abre los reportes estáticos de ZAP y Sonar desde el panel. Sigue los pasos de preparación del laboratorio para Docker y los factores. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/docs/fase2/defensa-paso-a-paso.md">Preparación</a></li>
+<li><strong>SonarQube.</strong> El tablero web es la GUI de revisión del gate. La captura oficial se incluye con el archivo <code>quality-gate.json</code>.</li>
+<li><strong>OWASP ZAP.</strong> El reporte HTML ofrece resumen y detalle. El pipeline corre el plan pasivo en Docker. Las opciones de repetición local están en el repositorio.</li>
+<li><strong>LibreOffice Impress.</strong> Abre el PPTX en Linux y activa <strong>Presentación → Desde la primera diapositiva</strong>. El PDF de diapositivas ofrece una versión plana para proyección. Los efectos se incorporaron como OOXML nativo de PowerPoint y su reproducción puede variar en Impress. Prueba el modo presentación que usarás en el aula.</li>
+<li><strong>Playwright local.</strong> Se usó el paquete oficial de Python y Chromium. El script admite una revisión explícita, rutas locales de factores y solicita las contraseñas sin mostrarlas. Evita proyectar las rutas o contenidos de los factores.</li>
+</ul>
+<h2 id="4-regenerar-la-presentacion-y-los-pdf">4. Regenerar la presentación y los PDF</h2>
+<p>Desde la carpeta extraída, con Python, Chromium y LibreOffice instalados:</p>
+<pre><code class="language-bash">python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r recursos/requirements.txt
+python recursos/generar_pptx.py
+python recursos/generar_informe.py
+libreoffice --headless --convert-to pdf LogicStore-Defensa-UNAPEC.pptx
+</code></pre>
+<p><a href="Fuentes-y-Evidencias.html">Fuentes y evidencia</a> · <a href="Guion-Presentacion.html">Guion completo</a> · <a href="index.html">Panel</a></p></main></body></html>

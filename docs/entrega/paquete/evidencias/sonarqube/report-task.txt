@@ -1,0 +1,6 @@
+projectKey=logicstore
+serverUrl=http://127.0.0.1:19090
+serverVersion=26.11.0.134175
+dashboardUrl=http://127.0.0.1:19090/dashboard?id=logicstore
+ceTaskId=53c0d8ed-4746-4fa5-8000-c56f0cb28935
+ceTaskUrl=http://127.0.0.1:19090/api/ce/task?id=53c0d8ed-4746-4fa5-8000-c56f0cb28935

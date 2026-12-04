@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3. Herramientas · para qué sirven, cómo usarlas y cómo defenderlas</title><style>
+:root { color-scheme:light; --text:#132039; --muted:#4f6078; --green:#086955; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--text); background:#edf1f7; font:16px/1.52 system-ui,sans-serif; }
+main { max-width:1010px; margin:26px auto; padding:35px 44px 45px; background:white; box-shadow:0 12px 32px #34456c24; }
+nav { border-bottom:1px solid #d9e2ef; padding-bottom:9px; }
+nav a { color:var(--green); text-decoration:none; font-weight:700; }
+h1 { font-size:clamp(2rem,5vw,3.3rem); letter-spacing:-.045em; line-height:1.06; margin:22px 0 17px; }
+h2 { color:var(--green); font-size:1.28rem; margin:25px 0 4px; }
+h3 { font-size:1.03rem; margin:18px 0 4px; }
+p { margin:8px 0 12px; }
+p,li { overflow-wrap:break-word; }
+a { color:#19549b; text-underline-offset:2px; }
+table { border-collapse:collapse; width:100%; margin:13px 0; font-size:.89rem; }
+th,td { padding:8px; border:1px solid #d8e2ee; text-align:left; vertical-align:top; }
+th { background:#113249; color:white; }
+tr:nth-child(even) { background:#f2f5fa; }
+code { font: .86em ui-monospace,monospace; color:#153f68; overflow-wrap:anywhere; }
+pre { padding:10px 13px; overflow:auto; background:#f2f5fa; border-radius:6px; }
+img { max-width:100%; }
+.scan-proof { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.scan-proof figure { margin:10px 0; padding:8px; border:1px solid #d8e2ee; break-inside:avoid; }
+.scan-proof img { width:100%; height:235px; object-fit:contain; display:block; }
+.scan-proof figcaption { font-size:.82em; color:var(--muted); }
+@media(max-width:760px) { main { margin:0; padding:18px; } table { display:block; overflow:auto; } }
+@page { size:A4; margin:15mm 13mm 16mm; }
+@media print {
+  body { background:white; font-size:10.4pt; line-height:1.35; }
+  main { width:auto; max-width:none; margin:0; padding:0; box-shadow:none; }
+  nav { display:none; }
+  h1 { font-size:28pt; margin:0 0 16px; }
+  h2,h3 { break-after:avoid; }
+  tr, pre { break-inside:avoid; }
+  thead { display:table-header-group; }
+  a { color:#19549b; text-decoration:none; }
+  table { font-size:8.6pt; }
+  .scan-proof { break-inside:avoid; }
+  .scan-proof img { height:150pt; }
+  th,td { padding:5px; }
+}
+</style></head>
+<body><main><nav><a href="../index.html">Volver al panel de defensa</a></nav><h1 id="3-herramientas-para-que-sirven-como-usarlas-y-como-defenderlas">3. Herramientas · para qué sirven, cómo usarlas y cómo defenderlas</h1>
+<h2 id="31-git-y-github-actions">3.1 Git y GitHub Actions</h2>
+<ul>
+<li><strong>Función.</strong> Git identifica la revisión y conserva el diff. Actions registra qué versión pasó cada control, qué paso falló y dónde quedaron los reportes.</li>
+<li><strong>Uso.</strong> Interpreta <code>git rev-parse --short HEAD</code>, <code>git diff --stat 1d64f02..HEAD</code> y <code>git diff --name-status 1d64f02..HEAD</code>. En GitHub, abre <strong>Actions → security</strong>, elige el run y abre cada job. Descarga <strong>Artifacts</strong>.</li>
+<li><strong>En defensa.</strong> Explica qué cambió en búsqueda, codificación, autorización y tokens y señala una prueba del mismo requisito. El workflow de las dos ramas tiene la misma fuente. La rama roja selecciona un análisis estático de la revisión archivada. La verde valida el código final. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/.github/workflows/security.yml">Workflow</a></li>
+</ul>
+<h2 id="32-docker-compose-postgresql-y-redis">3.2 Docker, Compose, PostgreSQL y Redis</h2>
+<ul>
+<li><strong>Función.</strong> Docker empaqueta el runtime .NET. Compose conecta tienda, datos y herramientas. PostgreSQL guarda usuarios, recursos y rotación de refresh. Redis aplica el límite global de autenticación entre instancias.</li>
+<li><strong>Uso.</strong> Ejecuta <code>bash scripts/demo.sh up</code>, abre el panel y usa <code>docker ps</code>. En Docker Desktop abre <strong>Containers</strong>, expande el proyecto y revisa estado, puertos y logs. En Linux usa <code>docker ps</code> junto al panel. El Dockerfile construye con el SDK y copia la aplicación a la imagen de runtime.</li>
+<li><strong>En defensa.</strong> Presenta el build multietapa, el proceso no root, los puertos limitados a loopback y la separación de servicios. Señala el paso <strong>Build and verify runtime identity</strong> de Actions como evidencia del UID no cero. Redis y PostgreSQL cumplen funciones distintas dentro del control de intentos. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/Dockerfile">Dockerfile</a> · <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/actions/runs/47231701271/job/144700179784">Job checks</a></li>
+</ul>
+<h2 id="33-hashicorp-vault-y-openssl">3.3 HashiCorp Vault y OpenSSL</h2>
+<ul>
+<li><strong>Función.</strong> Vault KV v2 entrega la configuración sensible de PostgreSQL, Redis y RS256. OpenSSL genera un certificado local y el par de claves para la demo. TLS protege el tránsito entre navegador y servicio.</li>
+<li><strong>Uso.</strong> En el panel abre <strong>Vault → Estado</strong> o <strong>Verificación</strong>. El reporte indica tres valores proyectados. Para mostrar KV v2, abre su interfaz e inicia sesión con el token local y consulta el montaje <code>secret</code>. Para verificar el transporte usa <strong>TLS y HTTP 413</strong>.</li>
+<li><strong>En defensa.</strong> Explica que el token de lectura de preparación tiene alcance acotado y que el certificado de prueba es local. En el aula se usa Vault de desarrollo. Un entorno operativo requeriría configuración persistente y gestión de identidades operativas como parte de su despliegue. Proyecta estado y versiones. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/SECURITY.md">Configuración de seguridad</a></li>
+</ul>
+<h2 id="34-semgrep-y-sonarqube-sast">3.4 Semgrep y SonarQube · SAST</h2>
+<ul>
+<li><strong>Semgrep.</strong> Aplica reglas al código fuente. En el panel abre el JSON histórico y el actual. Busca <code>findings</code>, <code>severity</code> y el identificador de Fase 1. Explica los dos High históricos, F1-10 por construcción de SQL y F1-11 por salida Razor directa. El gate histórico devuelve 1 y el actual tiene 0 coincidencias con esas dos reglas.</li>
+<li><strong>SonarQube.</strong> Inspecciona el código y evalúa el quality gate. En <strong>Projects → LogicStore → Summary</strong> enseña <strong>Passed</strong> y seguridad <strong>A</strong>. En <strong>Issues</strong> filtra por <strong>Security</strong>. El artefacto incluye el JSON de la condición, las incidencias y una captura original. El alcance de Community Build y la métrica de cobertura importada se ven en el tablero. Las pruebas se verifican con el TRX.</li>
+<li><strong>En defensa.</strong> Semgrep prueba el bloqueo por patrones específicos. SonarQube aplica la política de calidad configurada y aporta un tablero navegable. Cuando pregunten por los dos High, señala el gate de Semgrep y sus reglas. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/security/semgrep.yml">Reglas Semgrep</a> · <a href="https://docs.sonarsource.com/sonarqube-community-build/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates">Quality Gates en SonarQube</a></li>
+</ul>
+<h2 id="35-nuget-y-trivy-componentes-e-imagen">3.5 NuGet y Trivy · componentes e imagen</h2>
+<ul>
+<li><strong>NuGet.</strong> Audita paquetes .NET directos y transitivos tras restaurar con lockfile. En el panel abre <strong>NuGet app</strong> y <strong>NuGet tests</strong>. Confirma el proyecto, la opción <code>--include-transitive</code> y los resultados de dependencias vulnerables.</li>
+<li><strong>Trivy.</strong> Escanea el filesystem y la imagen final. En el panel abre <strong>Trivy archivos</strong> e <strong>imagen</strong>. Distingue vulnerabilidades del sistema o dependencias y coincidencias del escáner de secretos. El gate aplica el filtro CRITICAL.</li>
+<li><strong>En defensa.</strong> Explica que dependencias e imagen tienen superficies diferentes. El conteo corresponde a las bases del escáner y al alcance de esa ejecución. Enseña cómo GitHub conserva el informe y el SHA. <a href="https://learn.microsoft.com/nuget/concepts/auditing-packages">Auditoría NuGet</a> · <a href="https://trivy.dev/docs/">Trivy</a></li>
+</ul>
+<h2 id="36-owasp-zap-y-burp-suite">3.6 OWASP ZAP y Burp Suite</h2>
+<ul>
+<li><strong>ZAP.</strong> El contenedor de CI ejecuta un baseline pasivo acotado a LogicStore HTTPS. En el panel abre <strong>Reporte local</strong>. Recorre <strong>Summary of Alerts → Alerts</strong> y señala el conteo por nivel. La interfaz Webswing permite enseñar la aplicación gráfica. Los resultados del baseline se consultan en su reporte HTML y JSON.</li>
+<li><strong>Burp Suite.</strong> Sirve para revisar tráfico HTTP y documentar observaciones de la fase manual. Si el equipo conserva un proyecto o una captura auténtica, abre ese material y explica la respuesta observada, el impacto y el control asociado. Conserva fecha, revisión y contexto. Los mockups del repositorio son material ilustrativo y el original sigue pendiente.</li>
+<li><strong>En defensa.</strong> ZAP revisa el servicio y sus cabeceras dentro del contexto visitado. Burp aporta evidencia histórica de un caso observado, si está disponible. xUnit complementa la cobertura de recursos autenticados, roles y sesiones. <a href="https://www.zaproxy.org/docs/docker/baseline-scan/">ZAP Baseline</a> · <a href="https://portswigger.net/burp/documentation">Documentación de Burp</a> · <a href="../Fuentes-y-Evidencias.html">Índice de evidencia</a></li>
+</ul>
+<h2 id="37-xunit-chromium-y-playwright">3.7 xUnit, Chromium y Playwright</h2>
+<ul>
+<li><strong>xUnit.</strong> Ejecuta regresiones con ASP.NET Core, PostgreSQL y Redis. En el panel busca <strong>Pruebas TRX</strong>. Muestra los contadores y los nombres que cubren comentarios, autenticación, propiedad, JWT y refresh. El runner prepara servicios desechables en Docker y los detiene al terminar.</li>
+<li><strong>Chromium y Playwright.</strong> Abre sesiones independientes para Cliente, Vendedor y Admin. Las capturas de la tienda vienen de esa automatización y los metadatos documentan el 403 de Cliente y el 200 de Admin. Para mostrar las cabeceras, usa <strong>F12 → Red → Headers</strong> en una sesión ficticia. Señala los atributos de cookie con su valor fuera de la proyección.</li>
+<li><strong>En defensa.</strong> El TRX acredita las regresiones y el navegador acredita la experiencia observada. La vista muestra las acciones del rol y la aplicación decide los permisos en el servidor. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/tests/MiniShop.Api.Tests/BlueTeamTests.cs">Suite Blue Team</a> · <a href="https://playwright.dev/python/docs/screenshots">Capturas con Playwright</a></li>
+</ul>
+<h2 id="38-stride-dfd-cvss-y-asvs">3.8 STRIDE, DFD, CVSS y ASVS</h2>
+<ul>
+<li><strong>DFD y STRIDE.</strong> El DFD describe activos, flujos y fronteras. STRIDE clasifica las amenazas. Presenta 10 amenazas en seis categorías y distingue amenaza del modelo, hallazgo y control verificado. <a href="../Modelo-de-Amenazas.html">Modelo</a></li>
+<li><strong>CVSS v3.1.</strong> Identifica vector y puntuación de cada hallazgo. Los dos 8.1 afectan permisos y recursos dentro de la misma autoridad de LogicStore. Usa los vectores de la revisión final. <a href="https://github.com/RainieryPeniaJrg/unapec-isw-mini-shop-security-lab/blob/parte3/docs/fase1/cvss-verificado.md">CVSS e inventario</a></li>
+<li><strong>ASVS 5.0.0 hasta L2.</strong> Muestra el inventario de 253 requisitos, con 40 verificados en el alcance, 12 parciales, 69 no aplicables y 132 pendientes. Abre una fila y explica cómo enlazaste el requisito con una prueba, una cabecera o una decisión de alcance. <a href="../evidencias/asvs-l2.csv">Matriz CSV</a> · <a href="https://asvs.owasp.org/">OWASP ASVS</a></li>
+</ul></main></body></html>

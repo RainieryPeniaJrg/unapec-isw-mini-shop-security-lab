@@ -1,0 +1,70 @@
+diff --git a/Dockerfile b/Dockerfile
+index a681613..321311f 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -1,15 +1,13 @@
+ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+ WORKDIR /src
+-COPY src/MiniShop.Api/MiniShop.Api.csproj src/MiniShop.Api/
+-RUN dotnet restore src/MiniShop.Api/MiniShop.Api.csproj
++COPY src/MiniShop.Api/MiniShop.Api.csproj src/MiniShop.Api/packages.lock.json src/MiniShop.Api/
++RUN dotnet restore src/MiniShop.Api/MiniShop.Api.csproj --locked-mode
+ COPY src/MiniShop.Api/ src/MiniShop.Api/
+ RUN dotnet publish src/MiniShop.Api/MiniShop.Api.csproj -c Release -o /out --no-restore
+ 
+ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+ WORKDIR /app
+-RUN mkdir -p /data && chown -R $APP_UID:$APP_UID /app /data
+ COPY --from=build /out .
+-ENV ASPNETCORE_URLS=http://+:8080
+-EXPOSE 8080
++EXPOSE 8443
+ USER $APP_UID
+ ENTRYPOINT ["dotnet", "MiniShop.Api.dll"]
+diff --git a/src/MiniShop.Api/Models/Contracts.cs b/src/MiniShop.Api/Models/Contracts.cs
+index 836ea89..29fa532 100644
+--- a/src/MiniShop.Api/Models/Contracts.cs
++++ b/src/MiniShop.Api/Models/Contracts.cs
+@@ -1,21 +1,35 @@
+ using System.ComponentModel.DataAnnotations;
++using System.Text.Json.Serialization;
+ namespace MiniShop.Api.Models;
+-/// <summary>Credentials for a synthetic laboratory account.</summary>
+-public sealed record LoginRequest([Required] string Username, [Required] string Password);
++/// <summary>Account credentials and a six-digit second factor.</summary>
++public sealed record LoginRequest(
++    [Required, RegularExpression(@"[a-zA-Z0-9_.@-]{1,64}")] string Username,
++    [Required, MaxLength(256)] string Password,
++    [RegularExpression(@"[0-9]{6}")] string? Totp);
++public sealed record RefreshRequest([Required, RegularExpression(@"[A-Za-z0-9_-]{43}")] string RefreshToken);
++public sealed record SessionResponse(string Token, string RefreshToken, int ExpiresIn, UserResponse User);
+ /// <summary>Product fields accepted from a seller.</summary>
+-public sealed record ProductRequest([Required, MaxLength(120)] string Name, [MaxLength(2000)] string? Description, [Range(1, 100000000)] int PriceCents);
++public sealed record ProductRequest(
++    [Required, MaxLength(120)] string Name,
++    [MaxLength(2000)] string? Description,
++    [property: JsonRequired]
++    [Range(1, 100000000)] int PriceCents);
+ /// <summary>Public product data.</summary>
+ public sealed record ProductResponse(int Id, string Name, string Description, int PriceCents, int SellerId);
+ /// <summary>A persisted product comment.</summary>
+ public sealed record CommentResponse(int Id, int ProductId, int UserId, string Username, string Body);
+-/// <summary>Comment content; intentionally rendered as HTML in Red Team only.</summary>
++/// <summary>Comment content stored as text.</summary>
+ public sealed record CommentRequest([Required, MaxLength(4000)] string Body);
+ /// <summary>A cart line addition.</summary>
+-public sealed record AddItemRequest(int ProductId, [Range(1, 99)] int Quantity);
++public sealed record AddItemRequest(
++    [property: JsonRequired]
++    [Range(1, int.MaxValue)] int ProductId,
++    [property: JsonRequired]
++    [Range(1, 99)] int Quantity);
+ /// <summary>A laboratory quantity update.</summary>
+-public sealed record QuantityRequest([Range(1, 99)] int Quantity);
++public sealed record QuantityRequest([property: JsonRequired][Range(1, 99)] int Quantity);
+ /// <summary>Cart to convert into an order.</summary>
+-public sealed record CheckoutRequest(int CartId);
++public sealed record CheckoutRequest([property: JsonRequired][Range(1, int.MaxValue)] int CartId);
+ /// <summary>Cart or frozen order line.</summary>
+ public sealed record LineResponse(int Id, int ProductId, string Name, int PriceCents, int Quantity);
+ /// <summary>Cart with owner and calculated total.</summary>

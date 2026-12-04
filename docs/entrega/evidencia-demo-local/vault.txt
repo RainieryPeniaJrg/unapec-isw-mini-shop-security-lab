@@ -1,0 +1,2 @@
+Configuración creada en /home/rainiery/Desktop/Proyectos/seguridad/unapec-isw-mini-shop-security-lab/.minishop-local/demo-ui/compose.env
+Vault KV v2 proyectó 3 valores de configuración para LogicStore.

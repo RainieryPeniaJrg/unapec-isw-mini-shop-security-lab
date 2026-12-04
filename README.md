@@ -2,6 +2,12 @@
 
 Mini tienda académica de UNAPEC con ASP.NET Core MVC y API, PostgreSQL y Redis. La rama `parte3` aplica la remediación Blue Team a los hallazgos de Fase 1. Consulta el [índice de entrega final](docs/fase2/entrega-final.md) para ver la rúbrica, los artefactos y la evidencia de CI.
 
+## Entrega final y demo con Docker
+
+[Documentación completa](docs/entrega/README.md) · [Tutorial Linux](docs/entrega/paquete/tutoriales/01-linux.md) · [Tutorial Windows](docs/entrega/paquete/tutoriales/02-windows.md) · [Guion de defensa](docs/entrega/paquete/tutoriales/04-defensa.md)
+
+En Linux o Ubuntu WSL 2, `bash scripts/demo.sh up` abre la demo en [http://127.0.0.1:8765/](http://127.0.0.1:8765/). Usa `bash scripts/demo.sh enroll` para preparar las cuentas y `bash scripts/demo.sh checks` para ejecutar las verificaciones locales.
+
 ## Inicio local
 
 Necesitas Docker con Compose, OpenSSL y una cuenta local sin privilegios de root.

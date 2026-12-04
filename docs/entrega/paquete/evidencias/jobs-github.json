@@ -1,0 +1,291 @@
+{
+  "green": {
+    "run": 47231701271,
+    "branch": "parte3",
+    "jobs": [
+      {
+        "id": 144700179540,
+        "name": "sast",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Semgrep gate against the archived source",
+            "conclusion": "skipped",
+            "number": 3
+          },
+          {
+            "name": "Semgrep gate against the current source",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Verify the two historical findings",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 144700179784,
+        "name": "checks",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Initialize containers",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/setup-dotnet@v4",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Restore and audit direct and transitive NuGet dependencies",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Integration and control regressions",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Trivy filesystem and secrets",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Build and verify runtime identity",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Trivy final image",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Start ephemeral HTTPS environment",
+            "conclusion": "success",
+            "number": 10
+          },
+          {
+            "name": "Verify HTTPS protocols and request size limit",
+            "conclusion": "success",
+            "number": 11
+          },
+          {
+            "name": "ZAP Baseline and Medium/High gate",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Capture the verified ZAP report",
+            "conclusion": "success",
+            "number": 13
+          },
+          {
+            "name": "Verify the ZAP gate on the archived baseline",
+            "conclusion": "success",
+            "number": 14
+          },
+          {
+            "name": "Save verification metadata",
+            "conclusion": "success",
+            "number": 15
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success",
+            "number": 16
+          },
+          {
+            "name": "Stop ephemeral environment",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Trivy final image",
+            "conclusion": "success",
+            "number": 30
+          },
+          {
+            "name": "Post Trivy filesystem and secrets",
+            "conclusion": "success",
+            "number": 31
+          },
+          {
+            "name": "Post Run actions/setup-dotnet@v4",
+            "conclusion": "success",
+            "number": 32
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success",
+            "number": 33
+          },
+          {
+            "name": "Stop containers",
+            "conclusion": "success",
+            "number": 34
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "number": 35
+          }
+        ]
+      },
+      {
+        "id": 144700179998,
+        "name": "sonarqube",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "SonarQube Community Build security gate",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "number": 9
+          }
+        ]
+      },
+      {
+        "id": 144700182046,
+        "name": "sonar-cloud",
+        "conclusion": "skipped",
+        "steps": []
+      }
+    ]
+  },
+  "red": {
+    "run": 47231711696,
+    "branch": "evidencia-gate-sast",
+    "jobs": [
+      {
+        "id": 144700212872,
+        "name": "sast",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Semgrep gate against the archived source",
+            "conclusion": "failure",
+            "number": 3
+          },
+          {
+            "name": "Semgrep gate against the current source",
+            "conclusion": "skipped",
+            "number": 4
+          },
+          {
+            "name": "Verify the two historical findings",
+            "conclusion": "skipped",
+            "number": 5
+          },
+          {
+            "name": "Run actions/upload-artifact@v4",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "conclusion": "success",
+            "number": 12
+          },
+          {
+            "name": "Complete job",
+            "conclusion": "success",
+            "number": 13
+          }
+        ]
+      },
+      {
+        "id": 144700215003,
+        "name": "sonarqube",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 144700277510,
+        "name": "checks",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 144700278676,
+        "name": "sonar-cloud",
+        "conclusion": "skipped",
+        "steps": []
+      }
+    ]
+  }
+}
